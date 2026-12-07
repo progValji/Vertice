@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -17 104 104">
+  <!-- Isotipo de Vértice en lienzo cuadrado. En pestañas con tema oscuro, la mitad petróleo cambia a blanco. -->
+  <style>
+    .v-dark { fill: #163F53; }
+    @media (prefers-color-scheme: dark) { .v-dark { fill: #FFFFFF; } }
+  </style>
+  <clipPath id="cl"><polygon points="0,0 23,0 55,70 33,70"/></clipPath>
+  <polygon points="0,0 23,0 55,70 33,70" fill="none" stroke="#009992" stroke-width="10" stroke-linejoin="miter" clip-path="url(#cl)"/>
+  <polygon class="v-dark" points="100,0 77,0 45,70 67,70"/>
+</svg>

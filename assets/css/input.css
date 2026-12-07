@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* No escanear la guía ni las skills: solo el HTML y el JS del sitio */
+@source not "../../guia-para-creacion.md";
+@source not "../../.agents";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-vertice-slate: #0f172a;
+  --color-vertice-petrol: #163f53;
+  --color-vertice-teal: #009992;
+  --color-vertice-teal-dark: #007e78;
+  --color-vertice-emerald: #10b981;
+  --color-vertice-surface: #f8fafc;
+
+  --shadow-soft: 0 12px 32px -8px rgb(15 23 42 / 0.08);
+  --shadow-card: 0 4px 20px -2px rgb(15 23 42 / 0.05);
+  --shadow-teal-glow: 0 10px 25px -5px rgb(0 153 146 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-vertice-slate);
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Foco visible en todo lo interactivo (equivale a ring-2 ring-vertice-teal ring-offset-2) */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid var(--color-vertice-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Fondo de puntos del hero */
+  .hero-grid-pattern {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Animación suave de paneles */
+  .tab-panel {
+    animation: fadeSlideUp 0.28s ease-out forwards;
+  }
+
+  /* Filas con scroll horizontal sin barra visible */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* FAQ: el "+" rota al abrir */
+  details[open] > summary .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeta usuarios que reducen movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
