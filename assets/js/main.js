@@ -2,7 +2,7 @@
 
 // <!-- PENDIENTE WhatsApp -->
 // PENDIENTE: reemplazar por el número real (52 + 10 dígitos, sin signos). NO publicar con el placeholder.
-const WHATSAPP_NUMBER = "52XXXXXXXXXX";
+const WHATSAPP_NUMBER = "522711239316";
 
 // Cupos de la oferta de lanzamiento (de 3). Se actualiza a mano cuando se ocupe uno.
 // Si llega a 0, el banner muestra "Cupos agotados" y se oculta el botón.
