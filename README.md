@@ -30,15 +30,12 @@ npx serve .            # o: python -m http.server 8000
 
 ## Pendientes antes de publicar
 
-Busca `PENDIENTE`, `[CONFIRMAR]` y `[BORRADOR]` en el código. Resumen:
+Busca `PENDIENTE` y `[BORRADOR]` en el código. Resumen:
 
-1. Número de WhatsApp real (`52` + 10 dígitos).
-2. `og-cover.png` (1200×630) en `assets/img/` para compartir en redes (logos y favicon ya están listos).
-3. Fotos de Axel y Osvaldo (800×800, WebP, ≤ 120 KB).
-4. FAQ de `/paquetes`: qué cuenta como actualización, reactivación y métodos de pago.
-5. Compromisos de `/nosotros` marcados `[CONFIRMAR]`.
-6. Aviso de privacidad: responsable, fecha y revisión legal.
-7. Confirmar que `contacto@verticedigital.mx` recibe correos.
+1. `og-cover.png` (1200×630) en `assets/img/` para compartir en redes.
+2. Fotos de Axel y Osvaldo en `/nosotros` (800×800, WebP, ≤ 120 KB).
+3. Aviso de privacidad: nombre completo del responsable y revisión legal.
+4. Demos de cada giro en `/giros` (opcional).
 
 Lista completa de verificación: sección 11 de la guía.
 

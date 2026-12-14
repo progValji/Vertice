@@ -1,7 +1,6 @@
 /* Vértice — Digital Solutions · main.js (vanilla, sin dependencias) */
 
-// <!-- PENDIENTE WhatsApp -->
-// PENDIENTE: reemplazar por el número real (52 + 10 dígitos, sin signos). NO publicar con el placeholder.
+// Número de WhatsApp (52 + 10 dígitos, sin signos). Único lugar donde se define.
 const WHATSAPP_NUMBER = "522711239316";
 
 // Cupos de la oferta de lanzamiento (de 3). Se actualiza a mano cuando se ocupe uno.
