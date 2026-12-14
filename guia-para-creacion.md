@@ -26,7 +26,7 @@
 | Nombre comercial | **Vértice — Digital Solutions** (se escribe "Vértice" con tilde) |
 | Qué vende | Páginas web para negocios locales + una mensualidad que incluye dominio, hosting, seguridad y actualizaciones |
 | Dónde trabajan | **Orizaba y Córdoba, Veracruz**; atención a todo México |
-| Dominio del sitio | `verticedigital.mx` (comprado en Hostinger, **solo dominio, sin hosting**) |
+| Dominio del sitio | `verticedigitalsolutions.com`, sin `www` (comprado en Hostinger, **solo dominio, sin hosting**). El correo sigue siendo `contacto@verticedigital.mx` |
 | Correo | `contacto@verticedigital.mx` (**PENDIENTE confirmar que el buzón esté activo**) |
 | WhatsApp | **PENDIENTE** (formato: `52` + 10 dígitos, sin signos) |
 | Integrantes | **Axel Gabriel Aguilar Martínez** (atención a clientes y ventas) y **Osvaldo Uriel Valdivia Jiménez** (programación y desarrollo web). Nombre corto en el sitio: **Axel Aguilar** y **Osvaldo Valdivia** |
@@ -75,7 +75,7 @@ verticedigital/
 │       ├── logo-full.svg       (PENDIENTE)
 │       ├── favicon.svg         (PENDIENTE)
 │       ├── apple-touch-icon.png (180×180, PENDIENTE)
-│       ├── og-cover.png        (1200×630, PENDIENTE)
+│       ├── og-cover.jpg        (1200×630)
 │       ├── axel.webp           (PENDIENTE, mientras tanto recuadro provisional)
 │       └── osvaldo.webp        (PENDIENTE, mientras tanto recuadro provisional)
 └── README.md
@@ -192,8 +192,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     X-Frame-Options = "DENY"
 
 [[redirects]]
-  from = "https://www.verticedigital.mx/*"
-  to = "https://verticedigital.mx/:splat"
+  from = "https://www.verticedigitalsolutions.com/*"
+  to = "https://verticedigitalsolutions.com/:splat"
   status = 301
   force = true
 ```
@@ -211,7 +211,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 | `WHATSAPP_NUMBER` | `52XXXXXXXXXX` **PENDIENTE** |
 | `EMAIL` | `contacto@verticedigital.mx` |
 | `CUPOS_OFERTA` | `3` (de 3). Se actualiza a mano cuando se ocupe uno. |
-| `SITE_URL` | `https://verticedigital.mx` |
+| `SITE_URL` | `https://verticedigitalsolutions.com` |
 
 ### 3.2 Cómo se maneja el número de WhatsApp
 
@@ -374,7 +374,7 @@ El logo actual de la marca es un símbolo en forma de **"V"** (mitad teal `#0099
 | Ícono del encabezado | **40 × 40 px** (a la izquierda del texto "VÉRTICE / DIGITAL SOLUTIONS", que sí se escribe como texto real) | `/assets/img/logo-icon.svg` |
 | Ícono del pie de página (versión clara) | **40 × 40 px** | `/assets/img/logo-icon.svg` |
 | Favicon | 32 × 32 (SVG) y 180 × 180 (apple-touch) | `favicon.svg`, `apple-touch-icon.png` |
-| Imagen al compartir (Open Graph) | 1200 × 630 | `og-cover.png` |
+| Imagen al compartir (Open Graph) | 1200 × 630 | `og-cover.jpg` |
 
 Marcado de ejemplo para el encabezado:
 
@@ -691,14 +691,14 @@ Mensaje: "Esta página no existe" + botón "Volver al inicio" → `/` + botón "
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>…</title>
 <meta name="description" content="…">
-<link rel="canonical" href="https://verticedigital.mx/RUTA">
+<link rel="canonical" href="https://verticedigitalsolutions.com/RUTA">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Vértice — Digital Solutions">
 <meta property="og:title" content="…">
 <meta property="og:description" content="…">
-<meta property="og:url" content="https://verticedigital.mx/RUTA">
-<meta property="og:image" content="https://verticedigital.mx/assets/img/og-cover.png">
+<meta property="og:url" content="https://verticedigitalsolutions.com/RUTA">
+<meta property="og:image" content="https://verticedigitalsolutions.com/assets/img/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#009992">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -717,7 +717,7 @@ Mensaje: "Esta página no existe" + botón "Volver al inicio" → `/` + botón "
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Vértice — Digital Solutions",
-  "url": "https://verticedigital.mx",
+  "url": "https://verticedigitalsolutions.com",
   "description": "Creamos, gestionamos y hacemos crecer la presencia digital de negocios locales.",
   "email": "contacto@verticedigital.mx",
   "areaServed": [
@@ -734,7 +734,7 @@ Mensaje: "Esta página no existe" + botón "Volver al inicio" → `/` + botón "
 ```
 User-agent: *
 Allow: /
-Sitemap: https://verticedigital.mx/sitemap.xml
+Sitemap: https://verticedigitalsolutions.com/sitemap.xml
 ```
 
 **`sitemap.xml`:** incluye `/`, `/giros`, `/paquetes`, `/nosotros`, `/diagnostico`, `/privacidad`.
@@ -774,7 +774,7 @@ Sitemap: https://verticedigital.mx/sitemap.xml
 
 - [ ] `WHATSAPP_NUMBER` real en `main.js` (ya no es `52XXXXXXXXXX`).
 - [ ] Encabezado, menú móvil, pie y botón flotante **idénticos** en las 6 páginas + 404.
-- [ ] Logos entregados y colocados en los espacios `[LOGO]`; favicon y `og-cover.png` listos.
+- [ ] Logos entregados y colocados en los espacios `[LOGO]`; favicon y `og-cover.jpg` listos.
 - [ ] Fotos de Axel y Osvaldo reales (o recuadros provisionales aún visibles de forma correcta).
 - [ ] Todos los `PENDIENTE` y `[CONFIRMAR]` resueltos o conscientemente aceptados.
 - [ ] Aviso de privacidad revisado por un abogado y con responsable y fecha.
@@ -793,13 +793,13 @@ Sitemap: https://verticedigital.mx/sitemap.xml
 1. **Instalar y compilar:** `npm install` y luego `npm run build` (genera `assets/css/output.css`). Sube `output.css` ya compilado al repositorio.
 2. **GitHub:** crea un repositorio y sube el proyecto.
 3. **Netlify:** *Add new site → Import from Git* → elige el repositorio. Build command `npm run build`, publish directory `.` (el `netlify.toml` ya lo define).
-4. **Dominio en Netlify:** *Domain management → Add a domain* → `verticedigital.mx`. Netlify mostrará los registros DNS que debes crear (**usa los valores que Netlify indique en ese momento**).
-5. **DNS en Hostinger:** *Dominios → verticedigital.mx → DNS / Servidores de nombres.*
+4. **Dominio en Netlify:** *Domain management → Add a domain* → `verticedigitalsolutions.com`. Netlify mostrará los registros DNS que debes crear (**usa los valores que Netlify indique en ese momento**).
+5. **DNS en Hostinger:** *Dominios → verticedigitalsolutions.com → DNS / Servidores de nombres.*
    - **Mantén los nameservers de Hostinger** y agrega los registros: un `A` para `@` apuntando a la IP de balanceo de Netlify, y un `CNAME` para `www` apuntando a `TU-SITIO.netlify.app`.
    - **No cambies los nameservers a los de Netlify** si usas correo con Hostinger, porque podrías perder los registros `MX` y dejar de recibir correos en `contacto@verticedigital.mx`. **No borres** los registros `MX`, `SPF` ni `DKIM` existentes.
 6. **HTTPS:** en Netlify, *Domain management → HTTPS → Verify DNS / Provision certificate*. Activa "Force HTTPS".
 7. **Redirección `www` → sin `www`:** ya está en `netlify.toml`.
-8. **Verificación final:** abre `https://verticedigital.mx`, `/giros#barberias`, `/paquetes`, `/diagnostico?paquete=esencial`, y prueba el botón de WhatsApp.
+8. **Verificación final:** abre `https://verticedigitalsolutions.com`, `/giros#barberias`, `/paquetes`, `/diagnostico?paquete=esencial`, y prueba el botón de WhatsApp.
 9. **Después:** envía el sitio a Google Search Console (propiedad de dominio) y sube `sitemap.xml`. Crea la ficha de **Google Business Profile** de Vértice para aparecer en búsquedas locales de Orizaba y Córdoba.
 
 **Para actualizar el sitio:** edita, `npm run build`, haz *commit* y *push*; Netlify publica solo.

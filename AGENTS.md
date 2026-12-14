@@ -17,6 +17,7 @@
 - **No hay `netlify.toml` a propósito** (decisión del dueño): build command, publish dir y dominio se configuran en el panel de Netlify. No lo recrees ni agregues `_headers`/`_redirects` sin preguntar. Esto difiere de la guía (secciones 2.1, 2.5 y 12).
 
 ## Reglas que se rompen fácil
+- Dominio final: `https://verticedigitalsolutions.com` (sin `www`, sin barra final salvo en `/`). Se usa en `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD, `sitemap.xml` y `robots.txt`. El correo **sigue siendo** `contacto@verticedigital.mx`: no lo cambies. La imagen para compartir es `assets/img/og-cover.jpg` (1200×630).
 - Encabezado, menú móvil, pie y botón flotante de WhatsApp deben ser **idénticos** en las 6 páginas + `404.html`; al editar uno, edita todos y verifica con `grep`.
 - Enlaces internos sin `.html` y con barra inicial (`/paquetes`, `/giros#barberias`).
 - El número de WhatsApp vive en **una sola constante** `WHATSAPP_NUMBER` en `assets/js/main.js` (placeholder `52XXXXXXXXXX`). Los enlaces usan `data-wa` / `data-wa-text`, nunca un `href` fijo. No publicar con el placeholder.

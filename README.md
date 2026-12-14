@@ -1,4 +1,4 @@
-# Vértice — Digital Solutions · verticedigital.mx
+# Vértice — Digital Solutions · verticedigitalsolutions.com
 
 Sitio estático (HTML + Tailwind CSS v4 + JavaScript vanilla) desplegado en Netlify.
 La especificación completa está en `guia-para-creacion.md`; las reglas para agentes de IA, en `AGENTS.md`.
@@ -32,10 +32,9 @@ npx serve .            # o: python -m http.server 8000
 
 Busca `PENDIENTE` y `[BORRADOR]` en el código. Resumen:
 
-1. `og-cover.png` (1200×630) en `assets/img/` para compartir en redes.
-2. Fotos de Axel y Osvaldo en `/nosotros` (800×800, WebP, ≤ 120 KB).
-3. Aviso de privacidad: nombre completo del responsable y revisión legal.
-4. Demos de cada giro en `/giros` (opcional).
+1. Fotos de Axel y Osvaldo en `/nosotros` (800×800, WebP, ≤ 120 KB).
+2. Aviso de privacidad: nombre completo del responsable y revisión legal.
+3. Demos de cada giro en `/giros` (opcional).
 
 Lista completa de verificación: sección 11 de la guía.
 
@@ -46,5 +45,5 @@ GitHub → Netlify. No hay `netlify.toml`: la configuración vive en el panel de
 - **Build command:** `npm run build`
 - **Publish directory:** `.`
 
-Al agregar el dominio en *Domain management*, define `verticedigital.mx` como dominio principal; Netlify redirige `www` automáticamente.
+Al agregar el dominio en *Domain management*, define `verticedigitalsolutions.com` como dominio principal; Netlify redirige `www` automáticamente.
 El dominio se queda en Hostinger: agrega un `A` para `@` y un `CNAME` para `www` con los valores que indique Netlify. **No cambies los nameservers ni borres los registros MX/SPF/DKIM** (romperías el correo). Detalle en la sección 12 de la guía.
