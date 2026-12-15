@@ -1,27 +1,10 @@
 /* Vértice — Digital Solutions · main.js (vanilla, sin dependencias) */
+// El número de WhatsApp, los cupos de la oferta y los enlaces wa.me se resuelven al construir
+// el sitio (src/data/site.ts). Aquí solo queda el comportamiento interactivo.
+import { waUrl } from "../data/site";
 
-// Número de WhatsApp (52 + 10 dígitos, sin signos). Único lugar donde se define.
-const WHATSAPP_NUMBER = "522711239316";
-
-// Cupos de la oferta de lanzamiento (de 3). Se actualiza a mano cuando se ocupe uno.
-// Si llega a 0, el banner muestra "Cupos agotados" y se oculta el botón.
-const CUPOS_OFERTA = 3;
-const CUPOS_TOTAL = 3;
-
-const WA_DEFAULT_TEXT = "Hola, quiero información sobre una página web para mi negocio.";
-
-const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* ---------- Enlaces de WhatsApp (data-wa) ---------- */
-function initWhatsAppLinks() {
-  document.querySelectorAll("[data-wa]").forEach((a) => {
-    const text = a.dataset.waText || WA_DEFAULT_TEXT;
-    a.href = waUrl(text);
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-}
+const year = document.getElementById("year");
+if (year) year.textContent = String(new Date().getFullYear());
 
 /* ---------- Menú móvil ---------- */
 function initMobileMenu() {
@@ -51,21 +34,6 @@ function initMobileMenu() {
   window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
     if (e.matches) setOpen(false);
   });
-}
-
-/* ---------- Cupos de la oferta ---------- */
-function initOfertaCupos() {
-  document.querySelectorAll("[data-cupos-line]").forEach((line) => {
-    if (CUPOS_OFERTA > 0) {
-      const strong = line.querySelector("[data-cupos]");
-      if (strong) strong.textContent = `${CUPOS_OFERTA} de ${CUPOS_TOTAL}`;
-    } else {
-      line.innerHTML = '<strong class="text-lg text-white">Cupos agotados</strong>';
-    }
-  });
-  if (CUPOS_OFERTA <= 0) {
-    document.querySelectorAll("[data-oferta-cta]").forEach((el) => (el.hidden = true));
-  }
 }
 
 /* ---------- Pestañas de /giros (controladas por el hash) ---------- */
@@ -353,8 +321,6 @@ function initQuote() {
 }
 
 /* ---------- Arranque ---------- */
-initWhatsAppLinks();
 initMobileMenu();
-initOfertaCupos();
 initGirosTabs();
 initQuote();

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import IconWhatsApp from "../components/IconWhatsApp.astro";
+import WaLink from "../components/WaLink.astro";
+---
+<BaseLayout
+  title="Página no encontrada | Vértice Digital Solutions"
+  description="La página que buscas no existe."
+  noindex
+>
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-grid-pattern absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-5 sm:px-6 flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+      <p class="text-6xl font-extrabold tracking-tight text-vertice-teal sm:text-7xl">404</p>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Esta página no existe</h1>
+      <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <a href="/" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-vertice-teal px-6 py-3.5 font-bold text-white shadow-teal-glow transition hover:bg-vertice-teal-dark"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Volver al inicio</a>
+        <WaLink class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-slate-50"><IconWhatsApp class="h-5 w-5 text-[#25D366]" />Escribir por WhatsApp</WaLink>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BannerOferta from "../components/BannerOferta.astro";
+import IconWhatsApp from "../components/IconWhatsApp.astro";
+import WaLink from "../components/WaLink.astro";
+---
+<BaseLayout
+  title="Páginas web por tipo de negocio: barberías, clínicas, restaurantes | Vértice"
+  description="Mira cómo estructuramos tu página web según tu giro: consultorios, barberías, restaurantes, despachos, gimnasios y comercios en Orizaba y Córdoba."
+  path="/giros"
+>
+  <section class="border-b border-slate-200 bg-vertice-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Soluciones versátiles</p>
+      <h1 class="mt-3 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Adaptado a cualquier giro comercial</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">Cada negocio necesita algo distinto. Elige el tuyo y mira cómo estructuramos tu página.</p>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6">
+      <div role="tablist" aria-label="Tipos de negocio" data-tablist class="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <button type="button" role="tab" id="tab-clinicas" data-tab="clinicas" aria-controls="panel-clinicas" aria-selected="true" tabindex="0" class="shrink-0 snap-start rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition bg-vertice-slate text-white font-bold">Consultorios y clínicas</button>
+        <button type="button" role="tab" id="tab-barberias" data-tab="barberias" aria-controls="panel-barberias" aria-selected="false" tabindex="-1" class="shrink-0 snap-start rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200/80">Barberías y estéticas</button>
+        <button type="button" role="tab" id="tab-restaurantes" data-tab="restaurantes" aria-controls="panel-restaurantes" aria-selected="false" tabindex="-1" class="shrink-0 snap-start rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200/80">Restaurantes y cafeterías</button>
+        <button type="button" role="tab" id="tab-despachos-comercios" data-tab="despachos-comercios" aria-controls="panel-despachos-comercios" aria-selected="false" tabindex="-1" class="shrink-0 snap-start rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200/80">Despachos, gimnasios y comercios</button>
+      </div>
+      <div class="mt-8">
+        <div role="tabpanel" id="panel-clinicas" aria-labelledby="tab-clinicas" tabindex="0" class="tab-panel grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div>
+            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-vertice-teal-dark"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Salud • Odontología • Especialidades médicas</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Confianza clínica, agenda ordenada y atención bilingüe</h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">Ideal para consultorios dentales, clínicas médicas y especialistas que quieren proyectar autoridad profesional, explicar sus tratamientos con claridad y evitar saturación en recepción.</p>
+            <ul class="mt-6 space-y-4 leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Agenda de citas en línea:</strong> solicitud de valoración por horario y especialidad, conectada a tu WhatsApp o calendario.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Fichas por especialidad:</strong> ortodoncia, implantes, limpiezas o consultas generales explicadas paso a paso.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Opción bilingüe (Español / Inglés):</strong> pensada para atraer pacientes internacionales y turismo médico/dental. <span class="text-slate-500">(Opcional, costo a cotizar.)</span></span></li>
+            </ul>
+            <div class="mt-6 rounded-2xl border border-vertice-teal/40 bg-vertice-teal/10 p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Paquete sugerido</p>
+              <p class="mt-1 text-lg font-bold">Vértice Negocio Activo</p>
+              <p class="text-sm text-slate-700">desde $5,500 MXN + $850/mes</p>
+            </div>
+            <WaLink text="Hola, me interesa una página web para mi consultorio o clínica." class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-[#1fbe5b] mt-6 w-full sm:w-auto"><IconWhatsApp class="h-5 w-5" />Cotizar web para clínica o consultorio →</WaLink>
+          </div>
+          <!-- PENDIENTE: demo del giro -->
+          <div class="flex min-h-40 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center lg:min-h-full">
+            <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Demo próximamente</p>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-barberias" aria-labelledby="tab-barberias" tabindex="0" class="tab-panel grid gap-8 lg:grid-cols-[1.25fr_0.75fr]" hidden>
+          <div>
+            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-vertice-teal-dark"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>Barberías • Salones • Spas</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Reservas puntuales y catálogo de servicios</h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">Deja de depender de enlaces genéricos o mensajes sin responder mientras atiendes en silla. Organiza tus turnos y muestra la calidad de tu trabajo con marca propia.</p>
+            <ul class="mt-6 space-y-4 leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Reservas en línea:</strong> el cliente elige servicio, barbero o especialista y horario disponible.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Catálogo de cortes, paquetes y productos:</strong> precios claros, faciales, ceras o líneas de cuidado capilar.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Ubicación y contacto directo:</strong> Google Maps y WhatsApp a un toque para que los clientes nuevos lleguen fácil.</span></li>
+            </ul>
+            <div class="mt-6 rounded-2xl border border-vertice-teal/40 bg-vertice-teal/10 p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Paquete sugerido</p>
+              <p class="mt-1 text-lg font-bold">Vértice Negocio Activo</p>
+              <p class="text-sm text-slate-700">desde $5,500 MXN + $850/mes</p>
+            </div>
+            <WaLink text="Hola, me interesa una página web para mi barbería o estética." class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-[#1fbe5b] mt-6 w-full sm:w-auto"><IconWhatsApp class="h-5 w-5" />Cotizar web para barbería o estética →</WaLink>
+          </div>
+          <!-- PENDIENTE: demo del giro -->
+          <div class="flex min-h-40 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center lg:min-h-full">
+            <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Demo próximamente</p>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-restaurantes" aria-labelledby="tab-restaurantes" tabindex="0" class="tab-panel grid gap-8 lg:grid-cols-[1.25fr_0.75fr]" hidden>
+          <div>
+            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-vertice-teal-dark"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Restaurantes • Cafeterías • Bares y banquetes</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Menú digital siempre vigente y ubicación exacta</h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">Olvídate de los PDF pesados o menús desactualizados en redes. Mantén tus platillos, precios y promociones de temporada al día cada mes.</p>
+            <ul class="mt-6 space-y-4 leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Menú digital editable cada mes:</strong> actualizamos tarifas, platillos especiales y horarios dentro de tus 4 cambios mensuales.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Botón directo de reservación y eventos:</strong> ideal para mesas familiares, desayunos buffet o cotización de banquetes.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Promociones y mapa interactivo:</strong> guía a tus clientes hasta tu puerta desde Google Maps.</span></li>
+            </ul>
+            <div class="mt-6 rounded-2xl border border-vertice-teal/40 bg-vertice-teal/10 p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Paquete sugerido</p>
+              <p class="mt-1 text-lg font-bold">Vértice Negocio Activo</p>
+              <p class="text-sm text-slate-700">desde $5,500 MXN + $850/mes</p>
+            </div>
+            <WaLink text="Hola, me interesa una página web para mi restaurante o cafetería." class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-[#1fbe5b] mt-6 w-full sm:w-auto"><IconWhatsApp class="h-5 w-5" />Cotizar web para restaurante o cafetería →</WaLink>
+          </div>
+          <!-- PENDIENTE: demo del giro -->
+          <div class="flex min-h-40 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center lg:min-h-full">
+            <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Demo próximamente</p>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-despachos-comercios" aria-labelledby="tab-despachos-comercios" tabindex="0" class="tab-panel grid gap-8 lg:grid-cols-[1.25fr_0.75fr]" hidden>
+          <div>
+            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-vertice-teal-dark"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Despachos • Gimnasios • Empresas y tiendas</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Solidez profesional, membresías y captación de clientes</h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">Ya seas un despacho contable o jurídico, un gimnasio con planes mensuales o una tienda con venta directa, construimos una plataforma sólida para cerrar más ventas.</p>
+            <ul class="mt-6 space-y-4 leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Páginas corporativas:</strong> presenta tu trayectoria y servicios con un diseño serio y profesional.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Planes, membresías y catálogos:</strong> desde tablas comparativas de servicios hasta tiendas en línea completas.</span></li>
+              <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Solicitud de asesoría por WhatsApp:</strong> formularios y botones que te conectan con tus clientes de inmediato.</span></li>
+            </ul>
+            <div class="mt-6 rounded-2xl border border-vertice-teal/40 bg-vertice-teal/10 p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Paquete sugerido</p>
+              <p class="mt-1 text-lg font-bold">Esencial o Escala <span class="font-semibold text-slate-600">(según si necesitas tienda en línea)</span></p>
+              <p class="text-sm text-slate-700">desde $3,500 MXN + $550/mes, o desde $9,500 MXN + $1,300/mes</p>
+            </div>
+            <WaLink text="Hola, me interesa una página web para mi despacho, gimnasio o comercio." class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-[#1fbe5b] mt-6 w-full sm:w-auto"><IconWhatsApp class="h-5 w-5" />Cotizar web para mi negocio →</WaLink>
+          </div>
+          <!-- PENDIENTE: demo del giro -->
+          <div class="flex min-h-40 items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-center lg:min-h-full">
+            <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Demo próximamente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BannerOferta />
+
+  <section class="pb-14 sm:pb-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6 text-center">
+      <a href="/diagnostico" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-vertice-teal px-6 py-3.5 font-bold text-white shadow-teal-glow transition hover:bg-vertice-teal-dark">Solicitar diagnóstico gratuito</a>
+    </div>
+  </section>
+
+</BaseLayout>

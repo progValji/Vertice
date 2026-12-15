@@ -1,0 +1,73 @@
+---
+// Plantilla de todas las páginas: <head> (SEO, Open Graph, favicons), encabezado, pie y botón de WhatsApp.
+import "../styles/global.css";
+import { SITE_URL, SITE_NAME } from "../data/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFlotante from "../components/WhatsAppFlotante.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta canónica sin barra final ("/", "/paquetes"). Omitir en páginas sin canonical (404). */
+  path?: string;
+  noindex?: boolean;
+  /** Datos estructurados (JSON-LD) opcionales */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, path, noindex = false, jsonLd } = Astro.props;
+const url = path === undefined ? undefined : `${SITE_URL}${path === "/" ? "/" : path}`;
+const ogImage = `${SITE_URL}/assets/img/og-cover.jpg`;
+---
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex">}
+  {url && <link rel="canonical" href={url}>}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  {url && <meta property="og:url" content={url}>}
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vértice Digital Solutions: páginas web para negocios en Orizaba y Córdoba">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="theme-color" content="#009992">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body class="bg-white font-sans text-vertice-slate antialiased">
+  <a href="#contenido" class="sr-only rounded-lg bg-vertice-slate px-4 py-2 text-sm font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">Ir al contenido principal</a>
+
+  <Header />
+
+  <main id="contenido" class="pb-24 lg:pb-0">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <WhatsAppFlotante />
+
+  <script>
+    import "../scripts/main.js";
+  </script>
+</body>
+</html>
