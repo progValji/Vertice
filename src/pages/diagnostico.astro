@@ -2,6 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import IconWhatsApp from "../components/IconWhatsApp.astro";
 import WaLink from "../components/WaLink.astro";
+import { GIROS, OPCIONES_GIRO } from "../data/giros";
+import { PAQUETES, PAQUETE_POR_DEFECTO, paquete, precioCorto } from "../data/paquetes";
+import { BTN_WHATSAPP } from "../data/ui";
+
+// Valores iniciales de la vista previa (sin JS); main.js los actualiza al escribir
+const inicial = paquete(PAQUETE_POR_DEFECTO);
+
+const ciudades = ["Orizaba", "Córdoba", "Fortín"];
+const objetivos = ["Tener sitio web propio", "Recibir citas o reservas en línea", "Actualizar menú/precios cada mes", "Aparecer en Google"];
 ---
 <BaseLayout
   title="Diagnóstico gratuito y cotización en línea | Vértice Digital Solutions"
@@ -28,22 +37,14 @@ import WaLink from "../components/WaLink.astro";
         <div>
           <label for="input-industry" class="block text-sm font-bold text-vertice-slate">Giro comercial</label>
           <select id="input-industry" name="giro" class="mt-2 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-vertice-slate placeholder:text-slate-400 focus:border-vertice-teal">
-              <option value="Consultorio Dental / Clínica Médica">Consultorio Dental / Clínica Médica</option>
-              <option value="Barbería / Estética / Spa">Barbería / Estética / Spa</option>
-              <option value="Restaurante / Cafetería">Restaurante / Cafetería</option>
-              <option value="Despacho / Servicios Profesionales">Despacho / Servicios Profesionales</option>
-              <option value="Gimnasio / Bienestar">Gimnasio / Bienestar</option>
-              <option value="Comercio / Tienda en Línea">Comercio / Tienda en Línea</option>
-              <option value="Otro giro comercial">Otro giro comercial</option>
+            {OPCIONES_GIRO.map((g) => <option value={g} data-giro={GIROS.find((x) => x.opcionCotizador === g)?.id}>{g}</option>)}
           </select>
         </div>
 
         <div>
           <label for="input-city" class="block text-sm font-bold text-vertice-slate">Ciudad</label>
           <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="Elegir ciudad rápida">
-            <button type="button" data-city="Orizaba" aria-pressed="false" class="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-vertice-slate aria-pressed:bg-vertice-slate aria-pressed:text-white">Orizaba</button>
-            <button type="button" data-city="Córdoba" aria-pressed="false" class="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-vertice-slate aria-pressed:bg-vertice-slate aria-pressed:text-white">Córdoba</button>
-            <button type="button" data-city="Fortín" aria-pressed="false" class="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-vertice-slate aria-pressed:bg-vertice-slate aria-pressed:text-white">Fortín</button>
+            {ciudades.map((c) => <button type="button" data-city={c} aria-pressed="false" class="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-vertice-slate aria-pressed:bg-vertice-slate aria-pressed:text-white">{c}</button>)}
             <button type="button" data-city="" aria-pressed="false" class="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 aria-pressed:border-vertice-slate aria-pressed:bg-vertice-slate aria-pressed:text-white">Otra ciudad</button>
           </div>
           <input type="text" id="input-city" name="ciudad" autocomplete="address-level2" placeholder="Escribe tu ciudad" class="mt-2 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-vertice-slate placeholder:text-slate-400 focus:border-vertice-teal">
@@ -52,27 +53,20 @@ import WaLink from "../components/WaLink.astro";
         <div>
           <label for="input-package" class="block text-sm font-bold text-vertice-slate">Paquete de interés</label>
           <select id="input-package" name="paquete" class="mt-2 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-vertice-slate placeholder:text-slate-400 focus:border-vertice-teal">
-              <option value="Vértice Esencial">Vértice Esencial (desde $3,500 MXN + $550/mes)</option>
-              <option value="Vértice Negocio Activo" selected>Vértice Negocio Activo — Recomendado (desde $5,500 MXN + $850/mes)</option>
-              <option value="Vértice Escala">Vértice Escala (desde $9,500 MXN + $1,300/mes)</option>
+            {PAQUETES.map((p) => (
+              <option value={p.slug} selected={p.slug === PAQUETE_POR_DEFECTO} data-nombre={p.nombre} data-inicial={`Desde ${p.inicial}`} data-mensual={`${p.mensual} / mes`} data-descripcion={p.descripcionCotizador}>{p.nombre}{p.recomendado ? " — Recomendado" : ""} ({precioCorto(p)})</option>
+            ))}
           </select>
         </div>
 
         <fieldset>
           <legend class="block text-sm font-bold text-vertice-slate">Objetivos principales</legend>
           <div class="mt-2 grid gap-2 sm:grid-cols-2">
+            {objetivos.map((o) => (
               <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-700 transition has-checked:border-vertice-teal has-checked:bg-vertice-teal/5">
-                <input type="checkbox" class="goal-checkbox h-5 w-5 shrink-0 accent-vertice-teal" value="Tener sitio web propio">Tener sitio web propio
+                <input type="checkbox" class="goal-checkbox h-5 w-5 shrink-0 accent-vertice-teal" value={o} />{o}
               </label>
-              <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-700 transition has-checked:border-vertice-teal has-checked:bg-vertice-teal/5">
-                <input type="checkbox" class="goal-checkbox h-5 w-5 shrink-0 accent-vertice-teal" value="Recibir citas o reservas en línea">Recibir citas o reservas en línea
-              </label>
-              <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-700 transition has-checked:border-vertice-teal has-checked:bg-vertice-teal/5">
-                <input type="checkbox" class="goal-checkbox h-5 w-5 shrink-0 accent-vertice-teal" value="Actualizar menú/precios cada mes">Actualizar menú/precios cada mes
-              </label>
-              <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-700 transition has-checked:border-vertice-teal has-checked:bg-vertice-teal/5">
-                <input type="checkbox" class="goal-checkbox h-5 w-5 shrink-0 accent-vertice-teal" value="Aparecer en Google">Aparecer en Google
-              </label>
+            ))}
           </div>
         </fieldset>
 
@@ -95,24 +89,24 @@ import WaLink from "../components/WaLink.astro";
           <dl class="mt-6 space-y-4 text-sm">
             <div>
               <dt class="text-slate-400">Giro</dt>
-              <dd id="preview-industry" class="mt-0.5 font-semibold">Consultorio Dental / Clínica Médica</dd>
+              <dd id="preview-industry" class="mt-0.5 font-semibold">{OPCIONES_GIRO[0]}</dd>
             </div>
             <div>
               <dt class="text-slate-400">Paquete</dt>
-              <dd class="mt-0.5"><span id="preview-package" class="font-semibold">Vértice Negocio Activo</span>
-                <span id="preview-description" class="mt-1 block leading-relaxed text-slate-300">Sitio completo (hasta 6 secciones) con citas/reservas en línea o catálogo digital, galería visual, SEO local y gestión mensual activa.</span></dd>
+              <dd class="mt-0.5"><span id="preview-package" class="font-semibold">{inicial.nombre}</span>
+                <span id="preview-description" class="mt-1 block leading-relaxed text-slate-300">{inicial.descripcionCotizador}</span></dd>
             </div>
           </dl>
 
           <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
               <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Inversión inicial estimada</p>
-              <p id="preview-initial" class="mt-1 text-xl font-extrabold">Desde $5,500 MXN</p>
+              <p id="preview-initial" class="mt-1 text-xl font-extrabold">Desde {inicial.inicial}</p>
               <p class="mt-1 text-xs text-slate-400">Pago único por diseño y lanzamiento</p>
             </div>
             <div class="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
               <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Gestión mensual</p>
-              <p id="preview-monthly" class="mt-1 text-xl font-extrabold">$850 MXN / mes</p>
+              <p id="preview-monthly" class="mt-1 text-xl font-extrabold">{inicial.mensual} / mes</p>
               <p class="mt-1 text-xs text-slate-400">Dominio, hosting, SSL y hasta 4 cambios al mes</p>
             </div>
           </div>
@@ -130,7 +124,7 @@ import WaLink from "../components/WaLink.astro";
         <p class="mt-6 text-xs leading-relaxed text-slate-400">Esta es una estimación inicial. El precio final se confirma en el diagnóstico.</p>
 
         <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-          <WaLink id="preview-wa" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-[#1fbe5b]"><IconWhatsApp class="h-5 w-5" />Solicitar por WhatsApp</WaLink>
+          <WaLink id="preview-wa" class={BTN_WHATSAPP}><IconWhatsApp class="h-5 w-5" />Solicitar por WhatsApp</WaLink>
           <button type="button" id="copy-btn" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 font-bold text-white transition hover:bg-white/10"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar resumen</button>
         </div>
         <p id="copy-status" role="status" class="mt-3 min-h-5 text-sm font-semibold"></p>
@@ -140,4 +134,7 @@ import WaLink from "../components/WaLink.astro";
 
   <a href="#vista-previa" id="jump-preview" class="fixed right-24 bottom-4 left-4 z-40 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-vertice-slate px-5 font-bold text-white shadow-soft lg:hidden">Ver mi propuesta <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
 
+  <script>
+    import "../scripts/cotizador.js";
+  </script>
 </BaseLayout>

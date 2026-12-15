@@ -1,8 +1,9 @@
 # AGENTS.md — Vértice Digital Solutions
 
 ## Estado del repo
-- Sitio estático hecho con **Astro** (salida 100 % estática en `dist/`). Páginas en `src/pages/` (`index`, `giros`, `paquetes`, `nosotros`, `diagnostico`, `privacidad`, `404`), plantilla en `src/layouts/BaseLayout.astro`, componentes en `src/components/`, datos en `src/data/`, JS en `src/scripts/main.js`, CSS en `src/styles/global.css`. Imágenes, `robots.txt` y `sitemap.xml` en `public/` (se sirven tal cual: `public/assets/img/x.jpg` → `/assets/img/x.jpg`).
+- Sitio estático hecho con **Astro** (salida 100 % estática en `dist/`). Páginas en `src/pages/` (`index`, `giros`, `paquetes`, `nosotros`, `diagnostico`, `privacidad`, `404`), plantilla en `src/layouts/BaseLayout.astro`, componentes en `src/components/`, datos en `src/data/`, JS en `src/scripts/`, CSS en `src/styles/global.css`. Logos, favicons, `og-cover.jpg` y `robots.txt` en `public/` (se sirven tal cual: `public/assets/img/x.svg` → `/assets/img/x.svg`). Las fotos de contenido van en `src/assets/img/` y se usan con `<Image>` de `astro:assets` (genera WebP + `srcset`). El sitemap lo genera `@astrojs/sitemap` (`/sitemap-index.xml`, sin la 404).
 - `guia-para-creacion.md` es la fuente única de verdad (diseño, textos exactos, JS, SEO, despliegue). Sus textos entre comillas son finales; lo marcado **[BORRADOR]** se puede afinar.
+- El contenido repetible sale de `src/data/` y se dibuja con `.map()`: no copies tarjetas a mano. Si cambias un precio, un giro o una pregunta frecuente, edita el archivo de datos, no el HTML.
 - El `<head>` (title, description, canonical, Open Graph, Twitter, favicons) lo arma `BaseLayout` a partir de las props `title`, `description`, `path` (sin barra final; se omite en la 404 junto con `noindex`) y `jsonLd` opcional. Encabezado (`Header`), pie (`Footer`), botón flotante (`WhatsAppFlotante`) y banner de oferta (`BannerOferta`) son componentes: se editan **una sola vez**. El enlace activo del menú (`aria-current`) se calcula solo.
 - Todo el contenido va en español de México (`<html lang="es-MX">`), tuteando al cliente, con acentos y ¿ ¡.
 
@@ -11,14 +12,14 @@
 - Dependencias: `astro` (^7), `tailwindcss` y `@tailwindcss/vite` (^4.3; plugin de Vite en `astro.config.mjs`, no la integración vieja `@astrojs/tailwind`). `src/styles/global.css` (lo importa `BaseLayout`) empieza con `@import "tailwindcss";` (no `@tailwind base/components/utilities`) y define el tema en un bloque `@theme` con variables CSS.
 - Colores/sombras en kebab-case: `--color-vertice-teal-dark` → `bg-vertice-teal-dark`; `--shadow-teal-glow` → `shadow-teal-glow`. **No** uses los nombres camelCase de la guía (`vertice-tealDark`, `shadow-tealGlow`): no existen en v4.
 - Al escribir clases, verifica los nombres v4 (p. ej. `bg-gradient-to-br` → `bg-linear-to-br`; `ring` por defecto es 1 px).
-- Tailwind escanea archivos como texto plano: en `main.js` y en los `.astro` las clases deben escribirse completas, nunca armadas por partes (usa constantes con la clase entera, como en `Header.astro`).
+- Tailwind escanea archivos como texto plano: en `src/scripts/*.js` y en los `.astro` las clases deben escribirse completas, nunca armadas por partes (usa constantes con la clase entera, como en `Header.astro`).
 - JavaScript vanilla únicamente (sin jQuery, Bootstrap ni frameworks; sin islas de React/Vue). Astro genera una página real por ruta (`dist/paquetes/index.html`, etc.) con `trailingSlash: "never"` y `build.format: "directory"`.
 - El CSS **no se sube al repo**: Netlify corre `npm run build` y Astro genera `dist/_astro/*.css` con hash. `dist/` y `.astro/` están en `.gitignore`. El dominio solo se apunta por DNS desde Hostinger.
 - `astro.config.mjs` fija `compressHTML: true` (Astro 7 usa reglas JSX por defecto y pegaría textos en línea) y `vite.build.cssTarget` (para no perder prefijos como `-webkit-backdrop-filter`). No los quites.
 - **No hay `netlify.toml` a propósito** (decisión del dueño): build command (`npm run build`), publish dir (`dist`), `NODE_VERSION` (24) y dominio se configuran en el panel de Netlify. No lo recrees ni agregues `_headers`/`_redirects` sin preguntar. Esto difiere de la guía (secciones 2.1, 2.5 y 12).
 
 ## Reglas que se rompen fácil
-- Dominio final: `https://verticedigitalsolutions.com` (sin `www`, sin barra final salvo en `/`). Vive en `SITE_URL` (`src/data/site.ts`) y en `site` de `astro.config.mjs`; además aparece en el JSON-LD de `src/pages/index.astro`, `public/sitemap.xml` y `public/robots.txt`. El correo **sigue siendo** `contacto@verticedigital.mx`: no lo cambies. La imagen para compartir es `public/assets/img/og-cover.jpg` (1200×630).
+- Dominio final: `https://verticedigitalsolutions.com` (sin `www`, sin barra final salvo en `/`). Vive en `SITE_URL` (`src/data/site.ts`) y en `site` de `astro.config.mjs`; además aparece en `public/robots.txt`. El correo **sigue siendo** `contacto@verticedigital.mx`: no lo cambies. La imagen para compartir es `public/assets/img/og-cover.jpg` (1200×630).
 - Enlaces internos sin `.html` y con barra inicial (`/paquetes`, `/giros#barberias`).
 - El número de WhatsApp vive en **una sola constante** `WHATSAPP_NUMBER` en `src/data/site.ts`. Los enlaces se escriben al construir con el componente `<WaLink text="…">` (o `waUrl(texto)`), nunca con un `href` a mano. Sin `text`, usa `WA_DEFAULT_TEXT`. El ícono es `<IconWhatsApp class="…" />`.
 - No inventes testimonios, clientes, cifras, teléfonos, logos ni fotos. Lo `PENDIENTE` / `[CONFIRMAR]` se deja como placeholder visible.
@@ -29,14 +30,19 @@
 - Mobile-first (375 px), objetivos táctiles ≥ 44 px, una sola `<h1>` por página, `title`/description/Open Graph únicos por página, contraste según sección 5.1 (texto chico en `teal-dark`, no en `teal`).
 - Sin `alert()`; avisos en página con `aria-live`. Respetar `prefers-reduced-motion`.
 
-## Comportamiento de `main.js` que no es obvio
-- `/giros`: pestañas controladas por `location.hash` (`#clinicas` por defecto), `history.replaceState` al cambiar, escucha `hashchange`.
-- `/diagnostico`: lee `?paquete=`, `?giro=`, `?oferta=1` para preseleccionar; el mismo generador de mensaje alimenta WhatsApp y "Copiar"; el éxito de copiar solo se muestra si realmente se copió (fallback a `textarea` + `execCommand`).
+## Comportamiento del JS que no es obvio
+- Scripts por página: `menu.js` (año del pie y menú móvil; lo carga `BaseLayout`), `giros-tabs.js` (solo `/giros`) y `cotizador.js` (solo `/diagnostico`). Se cargan con `<script>import "../scripts/x.js";</script>` y Astro los empaqueta.
+- No importes `src/data/paquetes.ts` ni `giros.ts` desde los scripts (meterías todos los textos al JS): el cotizador lee precios y descripciones de atributos `data-*` de las opciones del selector, generados desde esos datos.
+- `/giros`: pestañas controladas por `location.hash` (por defecto `GIRO_POR_DEFECTO` = `#clinicas`, la que viene seleccionada en el HTML), `history.replaceState` al cambiar, escucha `hashchange`.
+- `/diagnostico`: lee `?paquete=<slug>` (slugs de `PAQUETES`), `?giro=<id>` (ids de `GIROS`) y `?oferta=1` para preseleccionar; el mismo generador de mensaje alimenta WhatsApp y "Copiar"; el éxito de copiar solo se muestra si realmente se copió (fallback a `textarea` + `execCommand`).
 
 ## Datos que se editan en un solo lugar
 - `src/data/site.ts`: `SITE_URL`, `EMAIL`, `WHATSAPP_NUMBER`, `WA_DEFAULT_TEXT`, `SOCIAL`, `NAV` (menú y pie), `CUPOS_OFERTA`/`CUPOS_TOTAL` (en 0 el banner muestra "Cupos agotados" y oculta el botón; se resuelve al construir, hay que volver a publicar).
-- `src/scripts/main.js`: `PACKAGE_DETAILS` del cotizador.
-- Clases que el JS agrega/quita (`TAB_ACTIVE`, `TAB_INACTIVE`, `COPY_OK_CLASS`…) deben coincidir con las del HTML de `/giros` y `/diagnostico`.
+- `src/data/paquetes.ts`: nombres, precios ("desde"), beneficios y descripción del cotizador de los 3 paquetes. Lo usan inicio, `/paquetes`, `/giros` y `/diagnostico`. (El `description` meta de `/paquetes` menciona precios a mano: actualízalo también.)
+- `src/data/giros.ts`: pestañas de `/giros`, tarjetas del inicio, paquete sugerido, texto de WhatsApp y opción del cotizador por giro.
+- `src/data/faqs.ts`: preguntas frecuentes de `/paquetes` (la respuesta admite HTML).
+- `src/data/iconos.ts`: íconos de línea para `<Icon name="…" />`. `src/data/ui.ts`: clases de botón `BTN_PRIMARIO`, `BTN_SECUNDARIO`, `BTN_WHATSAPP`.
+- Clases que el JS agrega/quita (`TAB_ACTIVE`/`TAB_INACTIVE` en `giros-tabs.js` ↔ `TAB_ACTIVA`/`TAB_INACTIVA` en `giros.astro`; `COPY_OK_CLASS`…) deben coincidir.
 
 ## Comandos
 - `npm install` · `npm run dev` (servidor de Astro con recarga en vivo, `http://localhost:4321`) · `npm run build` (genera `dist/`; córrelo antes de cada push para detectar errores) · `npm run preview` (sirve `dist/`).

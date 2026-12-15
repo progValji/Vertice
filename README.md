@@ -20,11 +20,12 @@ npm run preview   # sirve dist/ para revisarlo tal como quedará publicado
 src/
   pages/        una página por archivo (index, giros, paquetes, nosotros, diagnostico, privacidad, 404)
   layouts/      BaseLayout.astro: <head> con SEO/Open Graph, encabezado, pie y botón de WhatsApp
-  components/   Header, Footer, BannerOferta, WhatsAppFlotante, WaLink, IconWhatsApp
-  data/         site.ts: dominio, correo, WhatsApp, redes, menú y cupos
-  scripts/      main.js: menú móvil, pestañas de /giros y cotizador de /diagnostico
+  components/   Header, Footer, BannerOferta, WhatsAppFlotante, tarjetas (paquete, giro), PanelGiro, Icon…
+  data/         site.ts (dominio, WhatsApp, redes, menú, cupos), paquetes.ts, giros.ts, faqs.ts, iconos.ts, ui.ts
+  scripts/      menu.js (todas), giros-tabs.js (/giros), cotizador.js (/diagnostico)
+  assets/img/   fotos que Astro optimiza (WebP + srcset)
   styles/       global.css (Tailwind v4)
-public/         imágenes, robots.txt y sitemap.xml (se copian tal cual)
+public/         logos, favicons, og-cover.jpg y robots.txt (se copian tal cual; el sitemap se genera solo)
 ```
 
 ## Dónde se cambia cada cosa
@@ -33,7 +34,9 @@ public/         imágenes, robots.txt y sitemap.xml (se copian tal cual)
 |---|---|
 | Número de WhatsApp | `WHATSAPP_NUMBER` en `src/data/site.ts` (único lugar) |
 | Cupos de la oferta (3 de 3) | `CUPOS_OFERTA` en `src/data/site.ts`; si llega a 0 se muestra "Cupos agotados" y se oculta el botón. Requiere volver a publicar |
-| Precios del cotizador | `PACKAGE_DETAILS` en `src/scripts/main.js` (y los textos de `/paquetes`, inicio y `/giros`) |
+| Precios, beneficios y descripción de los paquetes | `src/data/paquetes.ts` (se reflejan en inicio, `/paquetes`, `/giros` y el cotizador). Revisa también el `description` de `src/pages/paquetes.astro` |
+| Giros (pestañas, tarjetas, paquete sugerido) | `src/data/giros.ts` |
+| Preguntas frecuentes | `src/data/faqs.ts` |
 | Menú, pie, botón flotante, banner de oferta | Un solo componente cada uno en `src/components/` |
 | Title, description y Open Graph de una página | Props de `<BaseLayout>` al inicio de cada archivo en `src/pages/` |
 

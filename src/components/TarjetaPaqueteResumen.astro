@@ -1,0 +1,21 @@
+---
+// Tarjeta compacta de paquete (sección de precios del inicio).
+import type { Paquete } from "../data/paquetes";
+import { BTN_PRIMARIO, BTN_SECUNDARIO } from "../data/ui";
+
+interface Props {
+  paquete: Paquete;
+}
+const { paquete: p } = Astro.props;
+---
+<article class:list={[
+  "relative flex w-[85%] shrink-0 snap-start flex-col rounded-2xl bg-white p-5 sm:p-6 md:w-auto",
+  p.recomendado ? "border-2 border-vertice-teal shadow-soft" : "border border-slate-200 shadow-card",
+]}>
+  {p.recomendado && <span class="absolute -top-3 left-5 rounded-full bg-vertice-teal px-3 py-1 text-xs font-bold text-white">★ Recomendado</span>}
+  <h3 class="text-xl font-bold">{p.nombre}</h3>
+  <p class="mt-1 text-sm text-slate-600">{p.resumen}</p>
+  <p class="mt-5 text-2xl font-extrabold tracking-tight">Desde {p.inicial}</p>
+  <p class="text-sm font-semibold text-slate-500">+ {p.mensual} / mes</p>
+  <a href={`/paquetes#${p.slug}`} class={`${p.recomendado ? BTN_PRIMARIO : BTN_SECUNDARIO} mt-6 w-full`}>Ver detalle</a>
+</article>

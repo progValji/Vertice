@@ -1,126 +1,7 @@
-/* Vértice — Digital Solutions · main.js (vanilla, sin dependencias) */
-// El número de WhatsApp, los cupos de la oferta y los enlaces wa.me se resuelven al construir
-// el sitio (src/data/site.ts). Aquí solo queda el comportamiento interactivo.
+/* Cotizador de /diagnostico. Lo carga src/pages/diagnostico.astro.
+   Los precios y descripciones vienen en atributos data-* de las opciones del selector de paquete,
+   generados desde src/data/paquetes.ts; ?giro=<id> se busca en data-giro (src/data/giros.ts). */
 import { waUrl } from "../data/site";
-
-const year = document.getElementById("year");
-if (year) year.textContent = String(new Date().getFullYear());
-
-/* ---------- Menú móvil ---------- */
-function initMobileMenu() {
-  const toggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  if (!toggle || !menu) return;
-
-  const iconOpen = toggle.querySelector('[data-menu-icon="open"]');
-  const iconClose = toggle.querySelector('[data-menu-icon="close"]');
-
-  const setOpen = (open) => {
-    menu.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    if (iconOpen) iconOpen.hidden = open;
-    if (iconClose) iconClose.hidden = !open;
-  };
-
-  toggle.addEventListener("click", () => setOpen(menu.hidden));
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menu.hidden) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
-    if (e.matches) setOpen(false);
-  });
-}
-
-/* ---------- Pestañas de /giros (controladas por el hash) ---------- */
-// Clases completas (Tailwind las detecta como texto plano; no armarlas por partes)
-const TAB_ACTIVE = ["bg-vertice-slate", "text-white", "font-bold"];
-const TAB_INACTIVE = ["bg-slate-100", "text-slate-700", "hover:bg-slate-200/80"];
-
-function initGirosTabs() {
-  const tablist = document.querySelector("[data-tablist]");
-  if (!tablist) return;
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-  const ids = tabs.map((t) => t.dataset.tab);
-  const DEFAULT = "clinicas";
-
-  const activate = (id, { focus = false, updateHash = false } = {}) => {
-    if (!ids.includes(id)) id = DEFAULT;
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.tab === id;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      tab.classList.remove(...(selected ? TAB_INACTIVE : TAB_ACTIVE));
-      tab.classList.add(...(selected ? TAB_ACTIVE : TAB_INACTIVE));
-      const panel = document.getElementById(tab.getAttribute("aria-controls"));
-      if (panel) panel.hidden = !selected;
-      if (selected && updateHash) {
-        // Solo desliza la fila de pestañas (celular); nunca mueve la página verticalmente
-        tablist.scrollTo({ left: tab.offsetLeft - tablist.offsetLeft - 20, behavior: "smooth" });
-        if (focus) tab.focus();
-      }
-    });
-    if (updateHash) history.replaceState(null, "", `#${id}`);
-  };
-
-  const fromHash = () => activate(decodeURIComponent(location.hash.slice(1)));
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => activate(tab.dataset.tab, { updateHash: true }));
-    tab.addEventListener("keydown", (e) => {
-      let next = null;
-      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = tabs.length - 1;
-      if (next === null) return;
-      e.preventDefault();
-      activate(tabs[next].dataset.tab, { focus: true, updateHash: true });
-    });
-  });
-
-  window.addEventListener("hashchange", fromHash);
-  fromHash();
-}
-
-/* ---------- Cotizador de /diagnostico ---------- */
-const PACKAGE_DETAILS = {
-  "Vértice Esencial": {
-    initialPrice: "Desde $3,500 MXN",
-    monthlyPrice: "$550 MXN / mes",
-    description:
-      "Landing page de alto impacto (hasta 4 secciones), diseño 100% móvil, botón directo a WhatsApp, mapa interactivo y formulario de contacto, con gestión mensual.",
-  },
-  "Vértice Negocio Activo": {
-    initialPrice: "Desde $5,500 MXN",
-    monthlyPrice: "$850 MXN / mes",
-    description:
-      "Sitio completo (hasta 6 secciones) con citas/reservas en línea o catálogo digital, galería visual, SEO local y gestión mensual activa.",
-  },
-  "Vértice Escala": {
-    initialPrice: "Desde $9,500 MXN",
-    monthlyPrice: "$1,300 MXN / mes",
-    description:
-      "Tienda en línea o catálogo avanzado con pasarela de pagos, integración con redes sociales, analítica de visitas y automatización de prospectos.",
-  },
-};
-
-const PACKAGE_PARAM = {
-  esencial: "Vértice Esencial",
-  "negocio-activo": "Vértice Negocio Activo",
-  escala: "Vértice Escala",
-};
-
-const GIRO_PARAM = {
-  clinicas: "Consultorio Dental / Clínica Médica",
-  barberias: "Barbería / Estética / Spa",
-  restaurantes: "Restaurante / Cafetería",
-  "despachos-comercios": "Despacho / Servicios Profesionales",
-};
 
 const VERACRUZ_CITIES = ["orizaba", "córdoba", "cordoba", "fortín", "fortin"];
 
@@ -160,13 +41,17 @@ function initQuote() {
   };
 
   const state = () => {
-    const name = pkg.value in PACKAGE_DETAILS ? pkg.value : "Vértice Negocio Activo";
+    const opt = pkg.selectedOptions[0] || pkg.options[0];
     return {
       business: business.value.trim(),
       industry: industry.value,
       city: city.value.trim(),
-      pkgName: name,
-      details: PACKAGE_DETAILS[name],
+      pkgName: opt.dataset.nombre,
+      details: {
+        initialPrice: opt.dataset.inicial,
+        monthlyPrice: opt.dataset.mensual,
+        description: opt.dataset.descripcion,
+      },
       oferta: oferta.checked,
       goals: goals.filter((g) => g.checked).map((g) => g.value),
     };
@@ -246,9 +131,10 @@ function initQuote() {
   // Preselección por parámetros de URL
   const params = new URLSearchParams(location.search);
   const pParam = params.get("paquete");
-  if (pParam && PACKAGE_PARAM[pParam]) pkg.value = PACKAGE_PARAM[pParam];
+  if (pParam && Array.from(pkg.options).some((o) => o.value === pParam)) pkg.value = pParam;
   const gParam = params.get("giro");
-  if (gParam && GIRO_PARAM[gParam]) industry.value = GIRO_PARAM[gParam];
+  const giroOpt = gParam && Array.from(industry.options).find((o) => o.dataset.giro === gParam);
+  if (giroOpt) industry.value = giroOpt.value;
   if (params.get("oferta") === "1") oferta.checked = true;
 
   form.addEventListener("input", update);
@@ -320,7 +206,4 @@ function initQuote() {
   update();
 }
 
-/* ---------- Arranque ---------- */
-initMobileMenu();
-initGirosTabs();
 initQuote();
