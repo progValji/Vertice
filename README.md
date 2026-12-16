@@ -12,7 +12,7 @@ npm run build     # genera el sitio final en dist/ (córrelo antes de cada push)
 npm run preview   # sirve dist/ para revisarlo tal como quedará publicado
 ```
 
-> Tailwind v4 no usa `tailwind.config.js`: colores, fuentes y sombras están en el bloque `@theme` de `src/styles/global.css`. El CSS final lo genera Astro en `dist/_astro/` (no se sube al repo).
+> Tailwind v4 no usa `tailwind.config.js`: colores, escala tipográfica y sombras están en el bloque `@theme` de `src/styles/global.css`. La fuente (Archivo variable) se sirve desde el sitio: archivo en `src/assets/fonts/` y configuración `fonts` en `astro.config.mjs`. El sistema de diseño está en la guía, secciones 5 y 6. El CSS final lo genera Astro en `dist/_astro/` (no se sube al repo).
 
 ## Estructura
 
@@ -24,6 +24,7 @@ src/
   data/         site.ts (dominio, WhatsApp, redes, menú, cupos), paquetes.ts, giros.ts, faqs.ts, iconos.ts, ui.ts
   scripts/      menu.js (todas), giros-tabs.js (/giros), cotizador.js (/diagnostico)
   assets/img/   fotos que Astro optimiza (WebP + srcset)
+  assets/fonts/ Archivo variable (licencia OFL)
   styles/       global.css (Tailwind v4)
 public/         logos, favicons, og-cover.jpg y robots.txt (se copian tal cual; el sitemap se genera solo)
 ```

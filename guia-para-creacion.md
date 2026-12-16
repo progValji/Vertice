@@ -294,133 +294,118 @@ Mientras el número sea el placeholder, deja un comentario `<!-- PENDIENTE Whats
 
 ## 5. Sistema de diseño
 
+> **Rediseño (diciembre 2026).** Esta sección reemplaza el sistema anterior (eyebrows en mayúsculas, palabra del H1 en teal, tarjetas con sombra, degradados, "★ Recomendado", fondo de puntos). Las clases reales viven en `src/data/ui.ts` y `src/styles/global.css`.
+
+### 5.0 Idea central: contorno y sólido
+
+El logo es una "V" con una mitad **en contorno** (trazo teal) y otra **sólida** (petróleo). Eso es lo que vende Vértice: tu negocio hoy es un contorno (existe, pero en internet no se ve) y lo convertimos en algo sólido y encontrable. Todo el sitio usa ese lenguaje, y **siempre significa algo**:
+
+| Tratamiento | Significa | Ejemplos |
+|---|---|---|
+| **Contorno** teal de 2 px | Opcional, secundario, una opción más | Botón secundario, paquetes Esencial y Escala, pestañas inactivas, caja "Paquete sugerido", hoja de propuesta del cotizador |
+| **Contorno punteado** gris | Provisional, "antes", todavía no existe | Panel "Solo con redes sociales", "Demo próximamente", casilla de la oferta sin marcar |
+| **Sólido** petróleo o teal oscuro | Recomendado, hecho, "después" | Botón principal, Negocio Activo, pestaña activa, totales del cotizador, franja de la oferta, pie |
+
+No uses contorno o sólido como decoración: si no encaja en una de esas tres filas, usa texto normal sobre blanco.
+
 ### 5.1 Paleta de colores
+
+La paleta es la del logo y no cambia. Lo que cambia es el papel de cada color:
 
 | Nombre | Hex | Uso |
 |---|---|---|
-| **Teal (verde de marca)** | `#009992` | Color principal: botones, acentos, palabra destacada del H1, íconos, bordes activos |
-| **Teal oscuro** | `#007E78` | Hover de botones, **texto pequeño sobre blanco** (mejor contraste) |
-| **Esmeralda** | `#10B981` | Marcas ✓, puntos de estado, etiquetas positivas |
-| **Slate (casi negro)** | `#0F172A` | Texto principal, fondos oscuros, pestaña activa, panel de vista previa |
-| **Petróleo** | `#163F53` | Fondos oscuros secundarios, degradados con teal, mitad oscura del logo |
+| **Petróleo** | `#163F53` | Superficie oscura principal (es la mitad sólida del logo): paquete recomendado, pestaña activa, totales, oferta, pie |
+| **Teal** | `#009992` | **Solo trazos**: contornos, subrayado de la página actual, foco del teclado, íconos grandes. Nunca texto chico |
+| **Teal oscuro** | `#007E78` | Fondo del botón principal, bloque "Con tu página" y **todo el texto chico de acento** |
+| **Slate** | `#0F172A` | Texto principal |
 | **Superficie** | `#F8FAFC` | Fondos de sección alternos |
-| Slate 600 | `#475569` | Texto de párrafo |
-| Slate 500 | `#64748B` | Texto secundario |
-| Slate 200 | `#E2E8F0` | Bordes de tarjetas |
-| Slate 100 | `#F1F5F9` | Fondo de pestañas inactivas y chips |
-| Puntos del hero | `#CBD5E1` | Patrón de cuadrícula de puntos |
-| Blanco | `#FFFFFF` | Fondo base |
-| Teal translúcido | `#009992` al 10 % / 20 % / 40 % | Fondos y bordes suaves |
-| Esmeralda claro | `#ECFDF5` (borde `#A7F3D0`) | Tarjeta "positiva" destacada |
+| **Esmeralda** | `#10B981` | Solo palomitas ✓ y el punto de estado |
+| Slate 600 | `#475569` | Párrafos y etiquetas secundarias (no uses slate 400/500 para texto sobre blanco) |
+| Slate 200 / 300 | `#E2E8F0` / `#CBD5E1` | Divisores y contornos neutros |
 
-**Contraste (importante):**
-- Texto blanco sobre `#009992` ≈ 3.5:1 → solo para texto **grande o en negrita** (≥ 18 px, o ≥ 14 px bold). Los botones llevan `font-bold`.
-- Texto blanco sobre `#007E78` ≈ 4.9:1 → cumple AA para cualquier tamaño.
-- Texto `#009992` sobre blanco ≈ 3.5:1 → **no** lo uses en texto chico. Para enlaces y etiquetas pequeñas usa `#007E78`.
-- Para texto sobre fondos oscuros usa blanco o `slate-300`/`slate-400` (nunca teal oscuro).
+**Contraste:**
+- Blanco sobre `#007E78` ≈ 4.9:1 → cumple AA a cualquier tamaño. Por eso el botón principal es teal oscuro y no teal.
+- `#007E78` sobre blanco ≈ 4.9:1 → para enlaces, roles y etiquetas chicas. **No** lo pongas sobre fondo teal translúcido (baja a ~4.3:1); usa fondo blanco con contorno teal.
+- Sobre petróleo usa blanco, `slate-200`/`slate-300` o `emerald-200`.
 
 ### 5.2 Tipografía
 
-- **Montserrat** (600/700/800): solo para la palabra de marca "VÉRTICE".
-- **Plus Jakarta Sans** (400–800): todo lo demás.
-- H1: `text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]` en slate `#0F172A`; la frase destacada va en teal `#009992`.
-- H2: `text-3xl sm:text-4xl font-extrabold tracking-tight`.
-- H3: `text-xl font-bold`.
-- Párrafo: `text-base sm:text-lg text-slate-600 leading-relaxed`.
-- Eyebrow (etiqueta sobre títulos): `text-xs font-bold uppercase tracking-widest text-vertice-tealDark`.
+- **Una sola familia: Archivo** (variable, ejes de peso y ancho), servida desde el propio sitio con la API de fuentes de Astro (`astro.config.mjs` → `src/assets/fonts/`, licencia OFL). No se carga Google Fonts.
+- **Títulos:** Archivo **expandida** (`font-wide` = `font-stretch: 118%`) en peso 800. Hace eco del "VÉRTICE" ancho del logo. El H1 va completo en slate, **sin palabras resaltadas**.
+- **Texto:** Archivo de ancho normal, 400–600.
+- **Escala 1.25** (tokens de `@theme`): `text-base` 16 · `text-lead` 20 · `text-title` 25 · `text-display-3` 31 · `text-display-2` 39 · `text-display-1` 49.
+  - H1 de inicio: `display-3` → `display-2` (sm) → `display-1` (lg). H1 de páginas interiores: constante `H1_INTERIOR`.
+  - H2 de sección: constante `H2` (`display-3` → `display-2`).
+  - H3: `text-title font-bold` o `text-lg font-bold`.
+  - Párrafo de entrada: constante `LEAD` (`text-base sm:text-lead text-slate-600`). Renglones de menos de 80 caracteres (`max-w-2xl`).
+- **Sin mayúsculas espaciadas** en ninguna etiqueta del sitio; solo el "DIGITAL SOLUTIONS" del logo las usa. Las etiquetas pequeñas van en `text-sm font-semibold`, en oración normal.
+- **Sin eyebrows** sobre los títulos.
 
-### 5.3 Espaciado, bordes y sombras
+### 5.3 Formas, espaciado y sombras
 
-- Contenedor: `max-w-6xl mx-auto px-5 sm:px-6`.
-- Secciones: `py-14 sm:py-20`; alternar fondo blanco y `bg-vertice-surface`.
-- Tarjetas: `rounded-2xl border border-slate-200 bg-white shadow-card p-5 sm:p-6`.
-- Botones y campos: `rounded-xl`.
-- Chips/etiquetas: `rounded-full` o `rounded-lg`.
-- Objetivo táctil mínimo en celular: **44 × 44 px**.
+- Contenedor: constante `CONTENEDOR` (`max-w-6xl mx-auto px-5 sm:px-6`). Contenido alineado a la izquierda; solo el cierre de cada página va centrado.
+- Secciones: `py-14 sm:py-20`, alternando blanco y `bg-vertice-surface`.
+- Esquinas según jerarquía (el logo es todo ángulo): botones y campos `rounded-md` (6 px), paneles y tarjetas `rounded-xl` (12 px), solo las búsquedas (hero y giros del inicio) son `rounded-full`.
+- **Sin sombras** en tarjetas: la jerarquía la dan contorno y relleno. La única sombra (`shadow-soft`) es la de la barra de búsqueda del hero y los botones flotantes.
+- Objetivo táctil mínimo: **44 × 44 px**.
 
 ### 5.4 Componentes
 
-**Botón primario**
-```html
-<a class="inline-flex items-center justify-center gap-2 rounded-xl bg-vertice-teal px-6 py-3.5 font-bold text-white shadow-tealGlow transition hover:bg-vertice-tealDark">
-```
-**Botón secundario** (blanco con borde)
-```html
-<a class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-bold text-vertice-slate transition hover:bg-slate-50">
-```
-**Insignia (pill) sobre el H1:** `inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700` con un punto `bg-vertice-emerald` de 8 px.
+- **Botones** (`src/data/ui.ts`): `BTN_PRIMARIO` (sólido teal oscuro, hover petróleo), `BTN_SECUNDARIO` (contorno teal), `BTN_CLARO` (blanco, para fondos petróleo), `BTN_WHATSAPP` (verde `#25D366`, texto slate). **Sin "→"** al final del texto.
+- **Paquetes** (`TarjetaPaquete`, `TarjetaPaqueteResumen`): el recomendado es sólido petróleo con la palabra "Recomendado" en `emerald-200`; los demás, contorno teal. Todos llevan borde de 2 px para medir lo mismo. "Desde" va chico junto al monto grande.
+- **Pestañas de `/giros`:** activa sólida petróleo; inactivas contorno gris que pasa a teal al pasar el cursor. Llevan el ícono del giro.
+- **Lista con ✓** (`ItemCheck`): círculo esmeralda claro con ✓ teal oscuro; los extras opcionales llevan un "+" en contorno.
+- **Preguntas frecuentes:** `<details>` nativos separados por divisores (sin tarjetas), con un "+" en círculo de contorno que se rellena y rota al abrir.
+- **Hero del inicio:** ilustración fija (sin animación) de una búsqueda "barbería en Orizaba" y el resultado "Tu negocio" en sólido petróleo, con un contorno teal desplazado detrás (las dos mitades de la V). Botones ilustrativos: Sitio web · Cómo llegar · WhatsApp. Es decorativa (`aria-hidden`) con un `figcaption` solo para lectores de pantalla.
+- **Oferta** (`BannerOferta`): franja sólida petróleo; en escritorio su borde derecho se corta con el ángulo de la V (`.corte-v`). Es el único lugar donde se usa esa diagonal.
+- **Cotizador:** la vista previa es una **hoja de propuesta** blanca con contorno teal y los montos en un bloque sólido petróleo al final.
+- **Fotos provisionales (Nosotros):** cuadrado sólido petróleo con las iniciales en Archivo expandida y el contorno teal desplazado detrás. Comentario `<!-- PENDIENTE: foto real, 800×800, webp -->`.
+- **404:** el "404" va solo en contorno teal (la página "no está construida").
 
-**Tarjeta destacada (recomendada):** `border-2 border-vertice-teal` + etiqueta "★ Recomendado" (`bg-vertice-teal text-white text-xs font-bold rounded-full px-3 py-1`) en la esquina superior.
+### 5.5 Íconos (SVG de trazo)
+Están en `src/data/iconos.ts` y se usan con `<Icon name="…" />`: check, más, flecha, buscar, ubicación, globo, navegar, casa, copiar, escudo, candado, mensaje, reloj, tendencia, refrescar, los cuatro de giros, etc. El de WhatsApp es `<IconWhatsApp />`.
 
-**Pestañas de giros:** activa `bg-vertice-slate text-white font-bold`; inactiva `bg-slate-100 text-slate-700 hover:bg-slate-200/80`; ambas `rounded-xl px-5 py-3 text-sm font-semibold transition`. En celular: fila con scroll horizontal (`flex gap-2 overflow-x-auto snap-x`), sin barra visible.
+### 5.6 Logo
 
-**Lista con marca ✓:** círculo `h-5 w-5 rounded-full bg-vertice-emerald/15 text-vertice-emerald` con un ✓ SVG.
+Los archivos finales están en `public/assets/img/logos/` (`-claro` para fondo claro, `-oscuro` para fondo oscuro). El imagotipo ya incluye "VÉRTICE / DIGITAL SOLUTIONS" en trazos, así que no se escribe como texto ni se carga Montserrat.
 
-**Panel oscuro (vista previa del cotizador):** `rounded-2xl bg-vertice-slate text-white p-6` con etiquetas `bg-[#009992]/20 border border-[#009992]/40 text-emerald-200`.
+### 5.7 Movimiento
 
-**Preguntas frecuentes:** usa `<details>`/`<summary>` nativos (sin JS), con un `+` que rota al abrir. Estilo de tarjeta ligera.
-
-**Hero:** fondo blanco con `.hero-grid-pattern` y un degradado suave `from-white via-white to-vertice-surface` abajo. Una luz difusa teal (`bg-[#009992]/10 blur-3xl`) detrás de la tarjeta lateral en escritorio.
-
-### 5.5 Íconos sugeridos (SVG de trazo)
-Escudo/lupa (Google), calendario (citas), WhatsApp/mensaje, mapa-pin, engranaje/actualizar, candado (SSL), estrella, check, flecha →, menú ☰ y cerrar ✕.
-
-### 5.6 Espacios reservados para el logo
-
-El logo actual de la marca es un símbolo en forma de **"V"** (mitad teal `#009992`, mitad petróleo `#163F53`) junto a la palabra **VÉRTICE** (Montserrat 800, color slate) y debajo **DIGITAL SOLUTIONS** (`brand-submark`, 10–11 px, teal oscuro, mayúsculas). El dueño entregará los archivos; **hasta entonces deja los siguientes recuadros** (borde punteado `border-2 border-dashed border-slate-300 rounded-lg`, con un comentario HTML `<!-- [LOGO] ... -->`):
-
-| Lugar | Tamaño reservado | Archivo futuro |
-|---|---|---|
-| Ícono del encabezado | **40 × 40 px** (a la izquierda del texto "VÉRTICE / DIGITAL SOLUTIONS", que sí se escribe como texto real) | `/assets/img/logo-icon.svg` |
-| Ícono del pie de página (versión clara) | **40 × 40 px** | `/assets/img/logo-icon.svg` |
-| Favicon | 32 × 32 (SVG) y 180 × 180 (apple-touch) | `favicon.svg`, `apple-touch-icon.png` |
-| Imagen al compartir (Open Graph) | 1200 × 630 | `og-cover.jpg` |
-
-Marcado de ejemplo para el encabezado:
-
-```html
-<a href="/" class="flex items-center gap-3" aria-label="Vértice Digital Solutions, inicio">
-  <!-- [LOGO] Reemplazar este recuadro por: <img src="/assets/img/logo-icon.svg" alt="" width="40" height="40"> -->
-  <span class="logo-slot flex h-10 w-10 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-[10px] font-bold text-slate-400">LOGO</span>
-  <span class="leading-none">
-    <span class="brand-wordmark block text-xl font-extrabold text-vertice-slate">VÉRTICE</span>
-    <span class="brand-submark block text-[9px] font-semibold uppercase text-vertice-tealDark">Digital Solutions</span>
-  </span>
-</a>
-```
-
-### 5.7 Recuadros provisionales de fotos (Nosotros)
-Cuadrado `aspect-square rounded-2xl bg-gradient-to-br from-vertice-petrol to-vertice-teal` con las iniciales ("AA" y "OV") en blanco y un comentario `<!-- PENDIENTE: foto real, 800×800, webp -->`.
+- **Ninguna animación al cargar** la página. El hero es fijo.
+- Solo hay movimiento como respuesta a una acción: el panel de la pestaña al cambiar de giro, el "+" de las preguntas frecuentes y los cambios de color al pasar el cursor.
+- Con `prefers-reduced-motion` se quitan las transiciones.
 
 ---
 
 ## 6. Componentes globales (en todas las páginas)
 
-### 6.1 Encabezado
-- Fijo arriba (`sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200`).
-- Izquierda: `[LOGO]` + marca (5.6).
-- Escritorio (≥ 1024 px): enlaces **Giros** (`/giros`), **Paquetes** (`/paquetes`), **Nosotros** (`/nosotros`), **Diagnóstico** (`/diagnostico`) y botón primario **"Cotizar Proyecto"** → `/diagnostico`.
-- Celular: botón hamburguesa (con `aria-expanded` y `aria-controls`) que despliega un menú a pantalla ancha con los mismos enlaces y el botón "Cotizar Proyecto". Se cierra al tocar un enlace.
-- El enlace de la página actual lleva `text-vertice-tealDark font-bold` y `aria-current="page"`.
+Son componentes de Astro y se editan **una sola vez** (`src/components/`).
 
-### 6.2 Botón flotante de WhatsApp (solo celular y tablet; también en escritorio, más discreto)
-- `fixed bottom-4 right-4 z-40`, círculo de 56 px `bg-[#25D366]` con el ícono blanco de WhatsApp (SVG), sombra `shadow-soft`, `aria-label="Escribir por WhatsApp"`.
-- Usa `data-wa` con el texto: "Hola, quiero información sobre una página web para mi negocio."
-- **No debe tapar** el botón primario del final de cada página: deja `pb-24` al `<main>` en celular.
+### 6.1 Encabezado (`Header.astro`)
+- Fijo arriba (`sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200`).
+- Izquierda: imagotipo claro.
+- Escritorio (≥ 1024 px): **Giros**, **Paquetes**, **Nosotros**, **Diagnóstico** y botón principal **"Cotizar Proyecto"** → `/diagnostico`.
+- Celular: botón hamburguesa (`aria-expanded`, `aria-controls`) que despliega el menú con los mismos enlaces y el botón. Se cierra al tocar un enlace o con Escape.
+- La página actual lleva `aria-current="page"` y un **subrayado teal de 2 px** (en el menú móvil, una barra teal a la izquierda). Se calcula solo.
 
-### 6.3 Pie de página
-Fondo `bg-vertice-slate text-slate-300`.
-- `[LOGO]` claro + **VÉRTICE / DIGITAL SOLUTIONS**.
-- Lema: *"Creamos, gestionamos y hacemos crecer tu presencia digital."*
-- Columna **Navegación:** Giros · Paquetes · Nosotros · Diagnóstico.
-- Columna **Contacto:** `Orizaba y Córdoba, Veracruz • Atención a todo México` · `contacto@verticedigital.mx` (con `mailto:`) · enlace "Escribir por WhatsApp" (`data-wa`).
-- Línea inferior: ` © <span id="year"></span> Vértice Digital Solutions. Todos los derechos reservados.` y enlace **Aviso de privacidad** → `/privacidad`.
+### 6.2 Botón flotante de WhatsApp (`WhatsAppFlotante.astro`)
+- `fixed` abajo a la derecha, círculo verde `#25D366` con el ícono blanco, `aria-label="Escribir por WhatsApp"`, con el mensaje por defecto `WA_DEFAULT_TEXT`.
+- No debe tapar el botón principal del final de cada página: el `<main>` lleva `pb-24` en celular.
+
+### 6.3 Pie de página (`Footer.astro`)
+Fondo **petróleo** (`bg-vertice-petrol text-slate-200`).
+- Imagotipo oscuro + lema: *"Creamos, gestionamos y hacemos crecer tu presencia digital."*
+- Columna **Navegación:** Giros, Paquetes, Nosotros, Diagnóstico.
+- Columna **Contacto:** "Orizaba y Córdoba, Veracruz" / "Atención a todo México" (dos renglones) y "Escribir por WhatsApp". **Síguenos:** Facebook e Instagram.
+- Línea inferior: ` © <año> Vértice Digital Solutions. Todos los derechos reservados.` y enlace **Aviso de privacidad** → `/privacidad`.
 
 ---
 
 ## 7. Contenido y estructura de cada página
 
 > Los textos entre comillas son **finales**. Los marcados **[BORRADOR]** pueden afinarse, pero respeta la idea.
+>
+> **Rediseño (diciembre 2026):** las indicaciones *visuales* de esta sección (eyebrows, palabra del H1 en teal, "tarjetas", "★ Recomendado", flechas "→" en botones, numeración 01/02/03, degradado de la oferta, "panel oscuro" del cotizador y la ventana de navegador del hero) quedan reemplazadas por las secciones 5 y 6. Los textos siguen siendo los mismos, con estas excepciones de presentación: no hay eyebrows; los botones no llevan "→"; las cadenas con "•" se muestran en partes (insignia del hero, dirección del pie, etiqueta de cada giro); la metodología se numera 1, 2, 3.
 
 ### 7.1 Inicio — `/`
 

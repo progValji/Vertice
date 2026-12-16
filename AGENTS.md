@@ -18,6 +18,15 @@
 - `astro.config.mjs` fija `compressHTML: true` (Astro 7 usa reglas JSX por defecto y pegaría textos en línea) y `vite.build.cssTarget` (para no perder prefijos como `-webkit-backdrop-filter`). No los quites.
 - **No hay `netlify.toml` a propósito** (decisión del dueño): build command (`npm run build`), publish dir (`dist`), `NODE_VERSION` (24) y dominio se configuran en el panel de Netlify. No lo recrees ni agregues `_headers`/`_redirects` sin preguntar. Esto difiere de la guía (secciones 2.1, 2.5 y 12).
 
+## Diseño (rediseño dic 2026; detalle en la guía, secciones 5 y 6)
+- Lenguaje **contorno / sólido** tomado del logo: contorno teal = opcional/secundario; contorno punteado gris = provisional/"antes"; sólido petróleo o teal oscuro = recomendado/hecho/"después". Úsalo solo cuando signifique algo.
+- Tipografía única **Archivo** variable (peso + ancho), local en `src/assets/fonts/` y cargada con `<Font cssVariable="--font-archivo" preload />` (config `fonts` en `astro.config.mjs`). Títulos con `font-wide` (expandida, 800). No agregues Google Fonts ni otra familia.
+- Escala tipográfica en `@theme`: `text-lead`, `text-title`, `text-display-3/2/1`. Usa las constantes `H1_INTERIOR`, `H2`, `LEAD`, `CONTENEDOR` y los botones `BTN_*` de `src/data/ui.ts` en vez de repetir clases.
+- Prohibido: eyebrows o etiquetas en mayúsculas espaciadas, resaltar una palabra del título en otro color, "→" al final de botones, unir textos con "•", "★", degradados decorativos, fondo de puntos, sombras en tarjetas y animaciones al cargar la página.
+- Esquinas: botones/campos `rounded-md`, paneles `rounded-xl`, solo las búsquedas `rounded-full`.
+- Texto chico de acento en `text-vertice-teal-dark` sobre **blanco** (no sobre fondo teal translúcido: no da 4.5:1). Teal `#009992` solo para trazos. Sobre petróleo: blanco, `slate-200/300` o `emerald-200`. Nada de `slate-400/500` para texto sobre blanco.
+- Antes de cerrar cambios visuales, revisa capturas a 375 px y escritorio y corre Lighthouse (accesibilidad 100).
+
 ## Reglas que se rompen fácil
 - Dominio final: `https://verticedigitalsolutions.com` (sin `www`, sin barra final salvo en `/`). Vive en `SITE_URL` (`src/data/site.ts`) y en `site` de `astro.config.mjs`; además aparece en `public/robots.txt`. El correo **sigue siendo** `contacto@verticedigital.mx`: no lo cambies. La imagen para compartir es `public/assets/img/og-cover.jpg` (1200×630).
 - Enlaces internos sin `.html` y con barra inicial (`/paquetes`, `/giros#barberias`).
@@ -41,8 +50,8 @@
 - `src/data/paquetes.ts`: nombres, precios ("desde"), beneficios y descripción del cotizador de los 3 paquetes. Lo usan inicio, `/paquetes`, `/giros` y `/diagnostico`. (El `description` meta de `/paquetes` menciona precios a mano: actualízalo también.)
 - `src/data/giros.ts`: pestañas de `/giros`, tarjetas del inicio, paquete sugerido, texto de WhatsApp y opción del cotizador por giro.
 - `src/data/faqs.ts`: preguntas frecuentes de `/paquetes` (la respuesta admite HTML).
-- `src/data/iconos.ts`: íconos de línea para `<Icon name="…" />`. `src/data/ui.ts`: clases de botón `BTN_PRIMARIO`, `BTN_SECUNDARIO`, `BTN_WHATSAPP`.
-- Clases que el JS agrega/quita (`TAB_ACTIVE`/`TAB_INACTIVE` en `giros-tabs.js` ↔ `TAB_ACTIVA`/`TAB_INACTIVA` en `giros.astro`; `COPY_OK_CLASS`…) deben coincidir.
+- `src/data/iconos.ts`: íconos de línea para `<Icon name="…" />`. `src/data/ui.ts`: botones `BTN_PRIMARIO`, `BTN_SECUNDARIO`, `BTN_CLARO`, `BTN_WHATSAPP` y clases de texto/contenedor `H1_INTERIOR`, `H2`, `LEAD`, `CONTENEDOR`.
+- Clases que el JS agrega/quita (`TAB_ACTIVE`/`TAB_INACTIVE` en `giros-tabs.js` ↔ `TAB_ACTIVA`/`TAB_INACTIVA` en `giros.astro`; `COPY_OK_CLASS`/`COPY_ERR_CLASS` y las chips de objetivos en `cotizador.js`, pensadas para la hoja blanca de la propuesta) deben coincidir con el diseño.
 
 ## Comandos
 - `npm install` · `npm run dev` (servidor de Astro con recarga en vivo, `http://localhost:4321`) · `npm run build` (genera `dist/`; córrelo antes de cada push para detectar errores) · `npm run preview` (sirve `dist/`).
