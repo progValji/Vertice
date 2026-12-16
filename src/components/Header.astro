@@ -1,18 +1,20 @@
 ---
 import { NAV } from "../data/site";
+import { BTN_PRIMARIO } from "../data/ui";
 
 // Página activa a partir de la URL (sin barra final)
 const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 
-// Clases completas (Tailwind las lee como texto plano; no armarlas por partes)
-const DESKTOP = "rounded-lg px-1 py-2 text-sm font-semibold text-slate-600 transition hover:text-vertice-slate";
-const DESKTOP_ACTIVE = "rounded-lg px-1 py-2 text-sm font-bold text-vertice-teal-dark";
-const MOBILE = "flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-slate-700 transition hover:bg-slate-50";
-const MOBILE_ACTIVE = "flex min-h-12 items-center rounded-xl bg-vertice-teal/10 px-4 text-base font-bold text-vertice-teal-dark";
+// Clases completas (Tailwind las lee como texto plano; no armarlas por partes).
+// La página actual se marca con un subrayado teal de 2 px (el trazo del logo).
+const DESKTOP = "border-b-2 border-transparent py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-vertice-slate";
+const DESKTOP_ACTIVE = "border-b-2 border-vertice-teal py-2 text-sm font-semibold text-vertice-slate";
+const MOBILE = "flex min-h-12 items-center border-l-2 border-transparent px-4 text-base font-semibold text-slate-700";
+const MOBILE_ACTIVE = "flex min-h-12 items-center border-l-2 border-vertice-teal bg-vertice-teal/5 px-4 text-base font-semibold text-vertice-slate";
 ---
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
   <div class="mx-auto max-w-6xl px-5 sm:px-6 flex h-[72px] items-center justify-between">
-    <a href="/" class="flex shrink-0 items-center rounded-lg" aria-label="Vértice Digital Solutions, inicio">
+    <a href="/" class="flex shrink-0 items-center rounded-md" aria-label="Vértice Digital Solutions, inicio">
       <img src="/assets/img/logos/vertice-imagotipo-claro.svg" alt="Vértice Digital Solutions" width="183" height="44" class="h-9 w-auto sm:h-10 lg:h-11" fetchpriority="high">
     </a>
 
@@ -20,10 +22,10 @@ const MOBILE_ACTIVE = "flex min-h-12 items-center rounded-xl bg-vertice-teal/10 
       {NAV.map(({ href, label }) => (
         <a href={href} aria-current={current === href ? "page" : undefined} class={current === href ? DESKTOP_ACTIVE : DESKTOP}>{label}</a>
       ))}
-      <a href="/diagnostico" class="inline-flex items-center justify-center rounded-xl bg-vertice-teal px-5 py-2.5 text-sm font-bold text-white shadow-teal-glow transition hover:bg-vertice-teal-dark">Cotizar Proyecto</a>
+      <a href="/diagnostico" class={`${BTN_PRIMARIO} min-h-11 px-5 py-2.5 text-sm`}>Cotizar Proyecto</a>
     </nav>
 
-    <button type="button" id="menu-toggle" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-vertice-slate transition hover:bg-slate-100 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+    <button type="button" id="menu-toggle" class="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-vertice-slate transition-colors hover:bg-slate-100 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
       <span data-menu-icon="open"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
       <span data-menu-icon="close" hidden><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
     </button>
@@ -34,7 +36,7 @@ const MOBILE_ACTIVE = "flex min-h-12 items-center rounded-xl bg-vertice-teal/10 
       {NAV.map(({ href, label }) => (
         <a href={href} aria-current={current === href ? "page" : undefined} class={current === href ? MOBILE_ACTIVE : MOBILE}>{label}</a>
       ))}
-      <a href="/diagnostico" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-vertice-teal px-6 py-3.5 font-bold text-white shadow-teal-glow transition hover:bg-vertice-teal-dark mt-3">Cotizar Proyecto</a>
+      <a href="/diagnostico" class={`${BTN_PRIMARIO} mt-3`}>Cotizar Proyecto</a>
     </nav>
   </div>
 </header>

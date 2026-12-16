@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
@@ -11,6 +11,25 @@ export default defineConfig({
   compressHTML: true,
   // Genera sitemap-index.xml + sitemap-0.xml con todas las páginas (sin la 404)
   integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
+  // Archivo variable (ejes de peso y ancho), servida desde el propio sitio. Licencia OFL en src/assets/fonts.
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Archivo",
+      cssVariable: "--font-archivo",
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/archivo-latin-wdth-wght.woff2"],
+            weight: "100 900",
+            style: "normal",
+            stretch: "62% 125%",
+          },
+        ],
+      },
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
     // Conserva prefijos de navegador (p. ej. -webkit-backdrop-filter) en el CSS de producción

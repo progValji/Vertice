@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BannerOferta from "../components/BannerOferta.astro";
 import Icon from "../components/Icon.astro";
@@ -11,8 +10,7 @@ import { EMAIL, SITE_NAME, SITE_URL } from "../data/site";
 import { GIROS } from "../data/giros";
 import { PAQUETES } from "../data/paquetes";
 import type { IconName } from "../data/iconos";
-import { BTN_PRIMARIO, BTN_SECUNDARIO } from "../data/ui";
-import mockup from "../assets/img/clinica_nova_mockup.jpg";
+import { BTN_PRIMARIO, BTN_SECUNDARIO, CONTENEDOR, H2, LEAD } from "../data/ui";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -44,13 +42,25 @@ const problemas: { icono: IconName; titulo: string; texto: string }[] = [
   { icono: "enlace-roto", titulo: "Dependes de plataformas de terceros", texto: "Perfiles genéricos o enlaces rotos que le restan formalidad a tu marca." },
 ];
 
-const pasos: { icono: IconName; titulo: string; texto: string }[] = [
-  { icono: "diseno", titulo: "Creamos", texto: "Un sitio rápido, moderno y adaptable a celular, conectado a tu WhatsApp, Google Maps, catálogo o citas en línea." },
-  { icono: "refrescar", titulo: "Gestionamos", texto: "Nos encargamos del dominio, hosting, seguridad y hasta 4 actualizaciones al mes. Tú atiendes tu negocio." },
-  { icono: "tendencia", titulo: "Hacemos crecer", texto: "Optimizamos tu visibilidad en búsquedas locales de Google e integramos herramientas para captar clientes." },
+// Es un proceso en orden: cada paso se "rellena" más (contorno → sólido)
+const pasos = [
+  { titulo: "Creamos", texto: "Un sitio rápido, moderno y adaptable a celular, conectado a tu WhatsApp, Google Maps, catálogo o citas en línea." },
+  { titulo: "Gestionamos", texto: "Nos encargamos del dominio, hosting, seguridad y hasta 4 actualizaciones al mes. Tú atiendes tu negocio." },
+  { titulo: "Hacemos crecer", texto: "Optimizamos tu visibilidad en búsquedas locales de Google e integramos herramientas para captar clientes." },
 ];
+const PASO = [
+  "border-2 border-vertice-teal bg-white",
+  "border-2 border-vertice-teal bg-vertice-teal/10",
+  "border-2 border-vertice-petrol bg-vertice-petrol text-white",
+];
+const PASO_NUM = ["text-vertice-teal-dark", "text-vertice-teal-dark", "text-emerald-200"];
+const PASO_TXT = ["text-slate-600", "text-slate-700", "text-slate-200"];
 
-const TARJETA = "flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6 md:block";
+// Ilustración del hero: lo que ve un cliente al buscar
+const acciones: { icono: IconName; texto: string }[] = [
+  { icono: "globo", texto: "Sitio web" },
+  { icono: "navegar", texto: "Cómo llegar" },
+];
 ---
 <BaseLayout
   title="Páginas web para negocios en Orizaba y Córdoba | Vértice Digital Solutions"
@@ -59,86 +69,101 @@ const TARJETA = "flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 sha
   jsonLd={jsonLd}
 >
   <!-- 1. Hero -->
-  <section class="relative isolate overflow-hidden bg-linear-to-b from-white via-white to-vertice-surface">
-    <div class="hero-grid-pattern absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
-    <div class="mx-auto max-w-6xl px-5 sm:px-6 grid gap-10 py-10 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
+  <section class="border-b border-slate-200">
+    <div class={`${CONTENEDOR} grid gap-12 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16 lg:py-20`}>
       <div>
-        <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-          <span class="h-2 w-2 rounded-full bg-vertice-emerald" aria-hidden="true"></span>
-          Agencia web • Orizaba, Córdoba y todo México
-        </span>
-        <h1 class="mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight text-vertice-slate sm:text-5xl lg:text-6xl">Convierte visitas en clientes reales con una <span class="text-vertice-teal">presencia digital</span> a la medida de tu negocio.</h1>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">Creamos, gestionamos y hacemos crecer tu presencia digital para que tu negocio aparezca en Google, reciba citas todos los días y nunca pierda clientes por tener información desactualizada.</p>
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span class="font-semibold text-vertice-slate">Agencia web</span>
+          <span class="flex items-center gap-1.5 text-slate-600"><Icon name="ubicacion" class="h-4 w-4 text-vertice-teal-dark" />Orizaba, Córdoba y todo México</span>
+        </p>
+        <h1 class="mt-5 font-wide text-display-3 font-extrabold text-vertice-slate sm:text-display-2 lg:text-display-1">Convierte visitas en clientes reales con una presencia digital a la medida de tu negocio.</h1>
+        <p class={`mt-5 max-w-xl ${LEAD}`}>Creamos, gestionamos y hacemos crecer tu presencia digital para que tu negocio aparezca en Google, reciba citas todos los días y nunca pierda clientes por tener información desactualizada.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="/diagnostico" class={BTN_PRIMARIO}>Solicitar diagnóstico gratuito</a>
           <a href="/paquetes" class={BTN_SECUNDARIO}>Ver paquetes y precios</a>
         </div>
-        <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+        <ul class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
           {garantias.map((g) => (
-            <li class="flex items-center gap-2.5 text-sm font-semibold text-slate-700"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><Icon name="check" class="h-3.5 w-3.5" /></span>{g}</li>
+            <li class="flex items-center gap-2 text-sm font-semibold text-slate-700"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-teal-dark"><Icon name="check" class="h-3.5 w-3.5" /></span>{g}</li>
           ))}
         </ul>
       </div>
-      <figure class="min-w-0">
-        <Image src={mockup} alt="Ejemplo de página web: Clínica Nova" widths={[550, 828, 1072]} sizes="(min-width: 640px) 550px, 100vw" loading="eager" fetchpriority="high" decoding="async"
-        class="mx-auto block h-auto w-full max-w-[550px] rounded-2xl" />
+
+      <!-- Ilustración: así te encuentran (contorno teal detrás, resultado sólido delante, como la V del logo) -->
+      <figure class="w-full max-w-md justify-self-center lg:justify-self-end">
+        <div aria-hidden="true">
+          <div class="flex h-14 items-center gap-3 rounded-full border-2 border-slate-200 bg-white px-5 shadow-soft">
+            <Icon name="buscar" class="h-5 w-5 shrink-0 text-slate-500" />
+            <span class="truncate text-base text-vertice-slate">barbería en Orizaba</span>
+          </div>
+          <div class="relative mt-6 pr-3 pb-3">
+            <div class="absolute top-3 right-0 bottom-0 left-3 rounded-xl border-2 border-vertice-teal"></div>
+            <div class="relative rounded-xl bg-vertice-petrol p-6 text-white">
+              <p class="text-sm text-slate-300">tunegocio.com</p>
+              <p class="mt-1 font-wide text-title font-extrabold">Tu negocio</p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-200">Horarios, precios y ubicación siempre al día.</p>
+              <div class="mt-5 grid grid-cols-3 gap-2 text-xs font-semibold">
+                {acciones.map((a) => (
+                  <span class="flex flex-col items-center gap-1.5 rounded-md bg-white/10 px-1 py-3 text-center"><Icon name={a.icono} class="h-5 w-5" />{a.texto}</span>
+                ))}
+                <span class="flex flex-col items-center gap-1.5 rounded-md bg-[#25D366] px-1 py-3 text-center text-vertice-slate"><IconWhatsApp class="h-5 w-5" />WhatsApp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="sr-only">Ilustración: cuando alguien busca "barbería en Orizaba", tu negocio aparece con botones para ver tu sitio, llegar y escribirte por WhatsApp.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 2. El problema -->
+  <!-- 2. El problema: antes (contorno punteado) y después (sólido) -->
   <section class="bg-vertice-surface py-14 sm:py-20" aria-labelledby="problema-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">¿Te suena familiar?</p>
-      <h2 id="problema-titulo" class="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Si hoy dependes solo de redes sociales, estás perdiendo clientes</h2>
-      <div class="mt-6 grid gap-3 md:mt-10 md:gap-4 md:grid-cols-3">
-        {problemas.map((p) => (
-          <article class={TARJETA}>
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vertice-slate text-white md:h-11 md:w-11"><Icon name={p.icono} /></span>
-            <div>
-              <h3 class="text-lg font-bold md:mt-4 md:text-xl">{p.titulo}</h3>
-              <p class="mt-1 text-[15px] leading-relaxed text-slate-600 md:mt-2 md:text-base">{p.texto}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div class="mt-4 flex items-start gap-4 rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-5 sm:p-6">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-vertice-emerald text-white"><Icon name="check" /></span>
-        <p class="font-semibold leading-relaxed text-emerald-900">Con una página propia te encuentran en Google, reservan por WhatsApp y siempre ven tu información al día.</p>
+    <div class={CONTENEDOR}>
+      <h2 id="problema-titulo" class={`max-w-3xl ${H2}`}>Si hoy dependes solo de redes sociales, estás perdiendo clientes</h2>
+      <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[1.5fr_1fr]">
+        <div class="rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 sm:p-8">
+          <p class="text-sm font-semibold text-slate-600">Solo con redes sociales</p>
+          <ul class="mt-5 space-y-6">
+            {problemas.map((p) => (
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 border-slate-300 text-slate-500"><Icon name={p.icono} /></span>
+                <div>
+                  <h3 class="text-lg font-bold">{p.titulo}</h3>
+                  <p class="mt-1 leading-relaxed text-slate-600">{p.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col justify-between gap-6 rounded-xl bg-vertice-teal-dark p-6 text-white sm:p-8">
+          <p class="text-sm font-semibold text-emerald-100">Con tu página</p>
+          <p class="font-wide text-title font-extrabold">Con una página propia te encuentran en Google, reservan por WhatsApp y siempre ven tu información al día.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 3. Cómo trabajamos -->
   <section class="py-14 sm:py-20" aria-labelledby="metodo-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Nuestra metodología</p>
-      <h2 id="metodo-titulo" class="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Creamos, gestionamos y hacemos crecer tu presencia digital</h2>
-      <div class="mt-6 grid gap-3 md:mt-10 md:gap-4 md:grid-cols-3">
-        {pasos.map((p, i) => {
-          const n = String(i + 1).padStart(2, "0");
-          return (
-            <article class={TARJETA}>
-              <div class="flex shrink-0 items-start justify-between">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-vertice-teal/10 text-vertice-teal-dark md:h-11 md:w-11"><Icon name={p.icono} /></span>
-                <span class="hidden text-sm font-extrabold tracking-widest text-slate-400 md:block">{n}</span>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold md:mt-4 md:text-xl"><span class="text-vertice-teal-dark md:hidden">{n} · </span>{p.titulo}</h3>
-                <p class="mt-1 text-[15px] leading-relaxed text-slate-600 md:mt-2 md:text-base">{p.texto}</p>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+    <div class={CONTENEDOR}>
+      <h2 id="metodo-titulo" class={`max-w-3xl ${H2}`}>Creamos, gestionamos y hacemos crecer tu presencia digital</h2>
+      <ol class="mt-8 grid gap-4 md:grid-cols-3 lg:mt-10">
+        {pasos.map((p, i) => (
+          <li class={`rounded-xl p-6 ${PASO[i]}`}>
+            <span class={`font-wide text-display-2 font-extrabold ${PASO_NUM[i]}`} aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-2 text-title font-bold">{p.titulo}</h3>
+            <p class={`mt-2 leading-relaxed ${PASO_TXT[i]}`}>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- 4. Giros -->
+  <!-- 4. Giros (como búsquedas) -->
   <section class="bg-vertice-surface py-14 sm:py-20" aria-labelledby="giros-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <h2 id="giros-titulo" class="text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Adaptado a tu tipo de negocio</h2>
-      <div class="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
+    <div class={CONTENEDOR}>
+      <h2 id="giros-titulo" class={H2}>Adaptado a tu tipo de negocio</h2>
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {GIROS.map((g) => <TarjetaGiro giro={g} />)}
       </div>
     </div>
@@ -146,10 +171,10 @@ const TARJETA = "flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 sha
 
   <!-- 5. Paquetes (resumen) -->
   <section class="py-14 sm:py-20" aria-labelledby="paquetes-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <h2 id="paquetes-titulo" class="text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Precios claros, sin sorpresas</h2>
-      <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">Un pago único para crear tu página y una mensualidad para mantenerla activa, segura y actualizada.</p>
-      <div class="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+    <div class={CONTENEDOR}>
+      <h2 id="paquetes-titulo" class={H2}>Precios claros, sin sorpresas</h2>
+      <p class={`mt-4 max-w-2xl ${LEAD}`}>Un pago único para crear tu página y una mensualidad para mantenerla activa, segura y actualizada.</p>
+      <div class="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:items-start md:overflow-visible md:px-0">
         {PAQUETES.map((p) => <TarjetaPaqueteResumen paquete={p} />)}
       </div>
     </div>
@@ -158,13 +183,13 @@ const TARJETA = "flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 sha
   <!-- 6. Oferta de lanzamiento -->
   <BannerOferta />
 
-  <!-- 8. Cierre -->
-  <section class="py-14 sm:py-20" aria-labelledby="cierre-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6 text-center">
-      <h2 id="cierre-titulo" class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">¿Listo para que tu negocio se vea en Google?</h2>
+  <!-- 7. Cierre -->
+  <section class="pb-14 sm:pb-20" aria-labelledby="cierre-titulo">
+    <div class={`${CONTENEDOR} text-center`}>
+      <h2 id="cierre-titulo" class={`mx-auto max-w-2xl ${H2}`}>¿Listo para que tu negocio se vea en Google?</h2>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a href="/diagnostico" class={BTN_PRIMARIO}>Solicitar diagnóstico gratuito</a>
-        <WaLink class={BTN_SECUNDARIO}><IconWhatsApp class="h-5 w-5 text-[#25D366]" />Escribir por WhatsApp</WaLink>
+        <WaLink class={BTN_SECUNDARIO}><IconWhatsApp class="h-5 w-5 text-[#1fa855]" />Escribir por WhatsApp</WaLink>
       </div>
     </div>
   </section>

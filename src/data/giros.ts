@@ -41,7 +41,7 @@ export const GIROS: Giro[] = [
     ],
     sugeridos: ["negocio-activo"],
     waText: "Hola, me interesa una página web para mi consultorio o clínica.",
-    cta: "Cotizar web para clínica o consultorio →",
+    cta: "Cotizar web para clínica o consultorio",
     opcionCotizador: "Consultorio Dental / Clínica Médica",
   },
   {
@@ -59,7 +59,7 @@ export const GIROS: Giro[] = [
     ],
     sugeridos: ["negocio-activo"],
     waText: "Hola, me interesa una página web para mi barbería o estética.",
-    cta: "Cotizar web para barbería o estética →",
+    cta: "Cotizar web para barbería o estética",
     opcionCotizador: "Barbería / Estética / Spa",
   },
   {
@@ -77,7 +77,7 @@ export const GIROS: Giro[] = [
     ],
     sugeridos: ["negocio-activo"],
     waText: "Hola, me interesa una página web para mi restaurante o cafetería.",
-    cta: "Cotizar web para restaurante o cafetería →",
+    cta: "Cotizar web para restaurante o cafetería",
     opcionCotizador: "Restaurante / Cafetería",
   },
   {
@@ -96,7 +96,7 @@ export const GIROS: Giro[] = [
     sugeridos: ["esencial", "escala"],
     notaSugerido: "(según si necesitas tienda en línea)",
     waText: "Hola, me interesa una página web para mi despacho, gimnasio o comercio.",
-    cta: "Cotizar web para mi negocio →",
+    cta: "Cotizar web para mi negocio",
     opcionCotizador: "Despacho / Servicios Profesionales",
   },
 ];

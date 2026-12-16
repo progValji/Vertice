@@ -1,17 +1,19 @@
 ---
-// Elemento de lista con palomita verde (o "+" gris si es un extra opcional).
+// Elemento de lista con palomita (o "+" en contorno si es un extra opcional).
+// `oscuro` para usarlo sobre fondo petróleo.
 import Icon from "./Icon.astro";
 
 interface Props {
   opcional?: boolean;
+  oscuro?: boolean;
 }
-const { opcional = false } = Astro.props;
+const { opcional = false, oscuro = false } = Astro.props;
 ---
 <li class="flex items-start gap-3">
   {opcional ? (
-    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500"><Icon name="mas" class="h-3.5 w-3.5" /></span>
+    <span class:list={["mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2", oscuro ? "border-slate-300 text-slate-300" : "border-slate-300 text-slate-500"]}><Icon name="mas" class="h-3 w-3" /></span>
   ) : (
-    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vertice-emerald/15 text-vertice-emerald"><Icon name="check" class="h-3.5 w-3.5" /></span>
+    <span class:list={["mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full", oscuro ? "bg-vertice-emerald text-vertice-petrol" : "bg-vertice-emerald/15 text-vertice-teal-dark"]}><Icon name="check" class="h-3.5 w-3.5" /></span>
   )}
   <slot />
 </li>

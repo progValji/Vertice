@@ -1,36 +1,36 @@
 ---
-// Tarjeta completa de paquete (/paquetes).
+// Tarjeta completa de paquete (/paquetes). El recomendado es sólido petróleo; los demás, contorno teal.
 import type { Paquete } from "../data/paquetes";
-import { BTN_PRIMARIO, BTN_SECUNDARIO } from "../data/ui";
+import { BTN_CLARO, BTN_SECUNDARIO } from "../data/ui";
 import ItemCheck from "./ItemCheck.astro";
 
 interface Props {
   paquete: Paquete;
 }
 const { paquete: p } = Astro.props;
+const solido = !!p.recomendado;
 ---
 <article id={p.slug} class:list={[
-  "relative flex flex-col rounded-2xl bg-white p-6",
-  p.recomendado ? "border-2 border-vertice-teal shadow-soft" : "border border-slate-200 shadow-card",
+  "flex flex-col rounded-xl p-6",
+  solido ? "bg-vertice-petrol text-white" : "border-2 border-vertice-teal bg-white",
 ]}>
-  {p.recomendado && <span class="absolute -top-3 left-6 rounded-full bg-vertice-teal px-3 py-1 text-xs font-bold text-white">★ Recomendado</span>}
-  <h3 class="text-2xl font-extrabold tracking-tight">{p.nombre}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-slate-600"><span class="font-semibold text-slate-700">Ideal para</span> {p.idealPara}</p>
-  <div class="mt-6 rounded-xl bg-vertice-surface p-4">
-    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Pago único</p>
-    <p class="mt-1 text-3xl font-extrabold tracking-tight">Desde {p.inicial}</p>
-    <div class="my-3 h-px bg-slate-200"></div>
-    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Gestión mensual</p>
-    <p class="mt-1 text-xl font-bold">{p.mensual} / mes</p>
-  </div>
-  <ul class="mt-6 flex-1 space-y-3 text-sm leading-relaxed text-slate-700">
+  {solido && <p class="text-sm font-semibold text-emerald-200">Recomendado</p>}
+  <h3 class:list={["font-wide text-title font-extrabold", solido && "mt-1"]}>{p.nombre}</h3>
+  <p class:list={["mt-2 text-sm leading-relaxed", solido ? "text-slate-200" : "text-slate-600"]}><span class:list={["font-semibold", solido ? "text-white" : "text-slate-700"]}>Ideal para</span> {p.idealPara}</p>
+  <dl class:list={["mt-6 rounded-lg p-4", solido ? "bg-white/10" : "bg-vertice-surface"]}>
+    <dt class:list={["text-sm font-semibold", solido ? "text-slate-200" : "text-slate-600"]}>Pago único</dt>
+    <dd class="mt-1 font-wide text-display-3 font-extrabold">Desde {p.inicial}</dd>
+    <dt class:list={["mt-4 border-t pt-4 text-sm font-semibold", solido ? "border-white/20 text-slate-200" : "border-slate-200 text-slate-600"]}>Gestión mensual</dt>
+    <dd class="mt-1 text-lead font-bold">{p.mensual} / mes</dd>
+  </dl>
+  <ul class:list={["mt-6 flex-1 space-y-3 text-sm leading-relaxed", solido ? "text-slate-100" : "text-slate-700"]}>
     {p.beneficios.map((b) =>
       b.opcional ? (
-        <ItemCheck opcional><span class="text-slate-600">{b.texto} <strong>{b.opcional}</strong></span></ItemCheck>
+        <ItemCheck opcional oscuro={solido}><span class:list={[solido ? "text-slate-200" : "text-slate-600"]}>{b.texto} <strong>{b.opcional}</strong></span></ItemCheck>
       ) : (
-        <ItemCheck><span>{b.texto}</span></ItemCheck>
+        <ItemCheck oscuro={solido}><span>{b.texto}</span></ItemCheck>
       )
     )}
   </ul>
-  <a href={`/diagnostico?paquete=${p.slug}`} class={`${p.recomendado ? BTN_PRIMARIO : BTN_SECUNDARIO} mt-8 w-full`}>Seleccionar este paquete</a>
+  <a href={`/diagnostico?paquete=${p.slug}`} class={`${solido ? BTN_CLARO : BTN_SECUNDARIO} mt-8 w-full`}>Seleccionar este paquete</a>
 </article>
