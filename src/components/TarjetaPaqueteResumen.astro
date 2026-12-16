@@ -11,7 +11,7 @@ const solido = p.recomendado;
 ---
 <article class:list={[
   "flex w-[85%] shrink-0 snap-start flex-col rounded-xl p-5 sm:p-6 md:w-auto",
-  solido ? "bg-vertice-petrol text-white" : "border-2 border-vertice-teal bg-white",
+  solido ? "border-2 border-vertice-petrol bg-vertice-petrol text-white" : "border-2 border-vertice-teal bg-white",
 ]}>
   {solido && <p class="text-sm font-semibold text-emerald-200">Recomendado</p>}
   <h3 class:list={["text-title font-bold", solido && "mt-1"]}>{p.nombre}</h3>

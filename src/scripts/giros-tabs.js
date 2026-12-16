@@ -2,8 +2,8 @@
 
 // Clases completas (Tailwind las detecta como texto plano; no armarlas por partes).
 // Deben coincidir con TAB_ACTIVA / TAB_INACTIVA de src/pages/giros.astro.
-const TAB_ACTIVE = ["bg-vertice-slate", "text-white", "font-bold"];
-const TAB_INACTIVE = ["bg-slate-100", "text-slate-700", "hover:bg-slate-200/80"];
+const TAB_ACTIVE = ["border-vertice-petrol", "bg-vertice-petrol", "text-white"];
+const TAB_INACTIVE = ["border-slate-200", "bg-white", "text-slate-700", "hover:border-vertice-teal"];
 
 function initGirosTabs() {
   const tablist = document.querySelector("[data-tablist]");

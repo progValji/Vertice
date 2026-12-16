@@ -6,8 +6,9 @@ import TarjetaPaquete from "../components/TarjetaPaquete.astro";
 import { PAQUETES } from "../data/paquetes";
 import { FAQS } from "../data/faqs";
 import type { IconName } from "../data/iconos";
-import { BTN_PRIMARIO } from "../data/ui";
+import { BTN_PRIMARIO, CONTENEDOR, H1_INTERIOR, H2, LEAD } from "../data/ui";
 
+// Las dos partes del modelo, en orden: el arranque (contorno) y lo que se mantiene (sólido)
 const modelo = [
   {
     titulo: "Pago único de arranque",
@@ -32,41 +33,40 @@ const gestion: { icono: IconName; texto: string }[] = [
   description="Conoce nuestros paquetes: Esencial desde $3,500, Negocio Activo desde $5,500 y Escala desde $9,500, con gestión mensual de dominio, hosting y actualizaciones."
   path="/paquetes"
 >
-  <section class="border-b border-slate-200 bg-vertice-surface py-12 sm:py-16">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Modelo comercial transparente</p>
-      <h1 class="mt-3 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Inversión transparente, sin sorpresas</h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">Lo dividimos en dos partes claras: un pago único para crear tu página y una mensualidad para mantenerla activa, segura y actualizada.</p>
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
+  <section class="border-b border-slate-200 py-12 sm:py-16">
+    <div class={CONTENEDOR}>
+      <h1 class={`max-w-4xl ${H1_INTERIOR}`}>Inversión transparente, sin sorpresas</h1>
+      <p class={`mt-5 max-w-2xl ${LEAD}`}>Lo dividimos en dos partes claras: un pago único para crear tu página y una mensualidad para mantenerla activa, segura y actualizada.</p>
+      <ol class="mt-10 grid gap-4 md:grid-cols-2">
         {modelo.map((m, i) => (
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-vertice-slate text-lg font-extrabold text-white">{i + 1}</span>
-            <h3 class="mt-4 text-xl font-bold">{m.titulo}</h3>
-            <p class="mt-2 leading-relaxed text-slate-600">{m.texto}</p>
-          </article>
+          <li class:list={["rounded-xl p-6", i === 0 ? "border-2 border-vertice-teal bg-white" : "border-2 border-vertice-petrol bg-vertice-petrol text-white"]}>
+            <span class:list={["font-wide text-display-3 font-extrabold", i === 0 ? "text-vertice-teal-dark" : "text-emerald-200"]} aria-hidden="true">{i + 1}</span>
+            <h2 class="mt-2 text-title font-bold">{m.titulo}</h2>
+            <p class:list={["mt-2 leading-relaxed", i === 0 ? "text-slate-600" : "text-slate-200"]}>{m.texto}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <section class="py-14 sm:py-20" aria-labelledby="paquetes-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <h2 id="paquetes-titulo" class="text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Elige tu paquete</h2>
-      <div class="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-5">
+    <div class={CONTENEDOR}>
+      <h2 id="paquetes-titulo" class={H2}>Elige tu paquete</h2>
+      <div class="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-3 lg:gap-5">
         {PAQUETES.map((p) => <TarjetaPaquete paquete={p} />)}
       </div>
-      <p class="mt-6 text-sm leading-relaxed text-slate-600">Los precios son desde. El precio final depende de las secciones y del contenido; te lo confirmamos en el diagnóstico gratuito.</p>
+      <p class="mt-6 max-w-2xl text-sm leading-relaxed text-slate-600">Los precios son desde. El precio final depende de las secciones y del contenido; te lo confirmamos en el diagnóstico gratuito.</p>
     </div>
   </section>
 
   <section class="bg-vertice-surface py-14 sm:py-20" aria-labelledby="gestion-titulo">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-vertice-teal-dark">Incluido en todos los paquetes</p>
-      <h2 id="gestion-titulo" class="mt-3 text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Qué cubre tu gestión mensual</h2>
-      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class={CONTENEDOR}>
+      <h2 id="gestion-titulo" class={H2}>Qué cubre tu gestión mensual</h2>
+      <p class={`mt-4 ${LEAD}`}>Incluido en todos los paquetes.</p>
+      <ul class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {gestion.map((g) => (
-          <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-card">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-vertice-teal/10 text-vertice-teal-dark"><Icon name={g.icono} /></span>
+          <li class="flex items-center gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-vertice-teal bg-white text-vertice-teal-dark"><Icon name={g.icono} /></span>
             <span class="font-semibold">{g.texto}</span>
           </li>
         ))}
@@ -76,21 +76,21 @@ const gestion: { icono: IconName; texto: string }[] = [
 
   <BannerOferta />
 
-  <section class="bg-vertice-surface py-14 sm:py-20" aria-labelledby="faq-titulo">
+  <section class="pb-14 sm:pb-20" aria-labelledby="faq-titulo">
     <div class="mx-auto max-w-3xl px-5 sm:px-6">
-      <h2 id="faq-titulo" class="text-3xl font-extrabold tracking-tight text-vertice-slate sm:text-4xl">Preguntas frecuentes</h2>
-      <div class="mt-8 space-y-3">
+      <h2 id="faq-titulo" class={H2}>Preguntas frecuentes</h2>
+      <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
         {FAQS.map((f) => (
-          <details class="group rounded-2xl border border-slate-200 bg-white shadow-card">
-            <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 font-bold">
+          <details class="group">
+            <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-lg font-bold">
               <span>{f.pregunta}</span>
-              <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-vertice-teal-dark transition-transform"><Icon name="mas" class="h-4 w-4" /></span>
+              <span class="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-vertice-teal text-vertice-teal-dark transition-transform group-open:bg-vertice-teal group-open:text-white"><Icon name="mas" class="h-4 w-4" /></span>
             </summary>
-            <div class="px-5 pb-5 leading-relaxed text-slate-600" set:html={f.respuesta} />
+            <div class="max-w-2xl pb-6 leading-relaxed text-slate-600" set:html={f.respuesta} />
           </details>
         ))}
       </div>
-      <div class="mt-10 text-center">
+      <div class="mt-10">
         <a href="/diagnostico" class={BTN_PRIMARIO}>Solicitar diagnóstico gratuito</a>
       </div>
     </div>

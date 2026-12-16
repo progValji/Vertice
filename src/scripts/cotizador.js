@@ -5,8 +5,8 @@ import { waUrl } from "../data/site";
 
 const VERACRUZ_CITIES = ["orizaba", "córdoba", "cordoba", "fortín", "fortin"];
 
-const COPY_OK_CLASS = "text-emerald-300";
-const COPY_ERR_CLASS = "text-amber-300";
+const COPY_OK_CLASS = "text-emerald-700";
+const COPY_ERR_CLASS = "text-amber-700";
 
 function initQuote() {
   const form = document.getElementById("quote-form");
@@ -87,7 +87,7 @@ function initQuote() {
     out.goals.replaceChildren();
     if (!list.length) {
       const li = document.createElement("li");
-      li.className = "text-sm text-slate-400";
+      li.className = "text-sm text-slate-500";
       li.textContent = "Selecciona al menos un objetivo";
       out.goals.append(li);
       return;
@@ -95,7 +95,7 @@ function initQuote() {
     list.forEach((g) => {
       const li = document.createElement("li");
       li.className =
-        "rounded-lg border border-vertice-teal/40 bg-vertice-teal/20 px-2.5 py-1 text-xs font-semibold text-emerald-200";
+        "rounded-md border border-vertice-teal bg-white px-2.5 py-1 text-xs font-semibold text-vertice-teal-dark";
       li.textContent = g;
       out.goals.append(li);
     });

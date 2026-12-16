@@ -4,12 +4,12 @@ export const FAQS: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Hay plazo mínimo o contrato forzoso?",
     respuesta:
-      'No. No hay plazo mínimo. Puedes cancelar cuando quieras avisando con una <span class="text-vertice-teal font-bold">semana de anticipación</span>, sin penalización.',
+      'No. No hay plazo mínimo. Puedes cancelar cuando quieras avisando con una <span class="font-bold text-vertice-teal-dark">semana de anticipación</span>, sin penalización.',
   },
   {
     pregunta: "¿Qué sucede si cancelo la gestión mensual?",
     respuesta:
-      'Al cancelar la gestión mensual, el servicio de soporte técnico y mantenimiento continuo dejará de estar disponible. A partir de ese momento, Vértice Digital Solutions ya <span class="text-vertice-teal font-bold">no será responsable</span> de la supervisión, atención de incidencias ni asistencia técnica relacionada con los servicios contratados, salvo que se acuerde un servicio adicional.',
+      'Al cancelar la gestión mensual, el servicio de soporte técnico y mantenimiento continuo dejará de estar disponible. A partir de ese momento, Vértice Digital Solutions ya <span class="font-bold text-vertice-teal-dark">no será responsable</span> de la supervisión, atención de incidencias ni asistencia técnica relacionada con los servicios contratados, salvo que se acuerde un servicio adicional.',
   },
   {
     pregunta: "¿El dominio es mío?",
